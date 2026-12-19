@@ -2,14 +2,14 @@
 // The public Firebase config is safe to ship in a browser app; access is
 // controlled by Firebase Authentication and Firestore security rules.
 const firebaseConfig = {
-    apiKey: "AIzaSyCg8vXMI05D4ryToib-BOBY78fmtYYx9fM",
-    authDomain: "jee-goal-tracker.firebaseapp.com",
-    databaseURL: "https://jee-goal-tracker-default-rtdb.asia-southeast1.firebasedatabase.app",
-    projectId: "jee-goal-tracker",
-    storageBucket: "jee-goal-tracker.firebasestorage.app",
-    messagingSenderId: "815411618034",
-    appId: "1:815411618034:web:3eed956674db82aafbf06b",
-    measurementId: "G-HM7DH13653"
+    apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+    authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+    databaseURL: import.meta.env.VITE_FIREBASE_DATABASE_URL,
+    projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+    storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+    messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+    appId: import.meta.env.VITE_FIREBASE_APP_ID,
+    measurementId: import.meta.env.VITE_MEASUREMENT_ID
 };
 
 (function initializeFirebase() {

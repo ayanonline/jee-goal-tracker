@@ -6,7 +6,6 @@ A responsive study goal tracker for exam aspirants. Students can sign in, plan d
 
 - Secure email and password authentication with Firebase Auth
 - Google sign-in
-- Optional reCAPTCHA v3 bot check on sign in, sign up, and password reset
 - Cloud-synced study goals with Firestore
 - Daily goal tracking with any subject name, topic, target, and planned time
 - Plan goals for today or for another date
@@ -101,21 +100,7 @@ FIREBASE_STORAGE_BUCKET
 FIREBASE_MESSAGING_SENDER_ID
 FIREBASE_APP_ID
 FIREBASE_MEASUREMENT_ID
-RECAPTCHA_SITE_KEY      (optional, see below)
-RECAPTCHA_SECRET_KEY    (optional, see below)
 ```
-
-## reCAPTCHA (Optional)
-
-PreTrack can check sign in, sign up, and password reset with Google reCAPTCHA. The browser loads the reCAPTCHA Enterprise script (`enterprise.js`) and calls `grecaptcha.enterprise.execute`. The server checks each token with Google at `POST /api/verify-captcha`.
-
-1. In the Google Cloud console, open **Fraud Defense > Keys** and select your website key.
-2. Copy the **Key ID** (the site key) to `RECAPTCHA_SITE_KEY`.
-3. On the same key, get the **legacy secret key**: open the **Integration** tab, click **Use legacy key** (or **Integrate with a third-party service or plugin**), and copy the secret key. Or click **Edit key** and click **Reveal** next to **Secret key**. Put it in `RECAPTCHA_SECRET_KEY`.
-4. Add `pretrack.onrender.com` and `localhost` to the key's **Domain list**.
-5. Add both values to Render > Environment, then redeploy.
-
-The server sends only the site key to the browser in `/config.js`. The secret key stays on the server and never goes to the browser. If the keys are empty, the check is off and the forms work as before.
 
 ## Local Development
 

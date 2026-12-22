@@ -1,10 +1,9 @@
 services:
   - type: web
     name: pretrack
-    runtime: node
-    plan: free
-    buildCommand: npm ci
-    startCommand: npm start
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
     envVars:
       - key: NODE_VERSION
         value: "22"
@@ -24,3 +23,20 @@ services:
         sync: false
       - key: FIREBASE_MEASUREMENT_ID
         sync: false
+    routes:
+      - type: redirect
+        source: /terms.html
+        destination: /pages/terms.html
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
+      - path: /config.js
+        name: Cache-Control
+        value: no-store

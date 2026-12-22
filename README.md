@@ -31,7 +31,9 @@ A responsive study goal tracker for exam aspirants. Students can sign in, plan d
 .
 ├── server.js                 # Node/Express server for Render
 ├── package.json              # npm scripts and dependencies
-├── render.yaml               # Render Blueprint
+├── render.yaml               # Render Static Site Blueprint
+├── scripts/
+│   └── build-static.js       # Builds static site + config.js into dist/
 ├── .env.example              # Environment variable names (no values)
 ├── firestore.rules           # Firestore access rules
 └── public/                   # Static files served by the server
@@ -67,9 +69,9 @@ A responsive study goal tracker for exam aspirants. Students can sign in, plan d
 
 ## How the Firebase Config Works
 
-The server reads the Firebase values from environment variables and serves them at `/config.js`. The browser loads `/config.js`, then `public/js/firebase-config.js` starts Firebase.
+For local development, `server.js` reads the Firebase values from `.env` and serves them at `/config.js`. For static hosting on Render, `npm run build` runs `scripts/build-static.js` to copy `public/` into `dist/` and write `dist/config.js` from environment variables. The browser loads `/config.js`, then `public/js/firebase-config.js` starts Firebase.
 
-No keys are in the code or in GitHub. Local values go in `.env`. Production values go in the Render dashboard.
+No keys are in the code or in GitHub (`dist/` is in `.gitignore`). Local values go in `.env`. Production values go in the Render dashboard.
 
 > Note: a Firebase web API key is sent to every browser that uses the app. `.env` keeps it out of GitHub, but it is not a secret in the browser. Real protection comes from `firestore.rules` and Firebase App Check. Deploy the rules from `firestore.rules` in the Firebase Console.
 
@@ -113,12 +115,12 @@ Then open `http://localhost:3000`.
 
 For auto-restart on file changes, run `npm run dev`.
 
-## Deploy to Render (from GitHub)
+## Deploy to Render as a Static Site (from GitHub)
 
-1. Push this project to a GitHub repository. `.env` is in `.gitignore` and is not pushed.
-2. In Render, choose **New > Blueprint** and select the repository. Render reads `render.yaml`. Or choose **New > Web Service** and set:
-   - Build Command: `npm ci`
-   - Start Command: `npm start`
-3. Add the `FIREBASE_*` variables from `.env` in the Render **Environment** tab.
+1. Push this project to a GitHub repository. `.env` and `dist/` are in `.gitignore` and are not pushed.
+2. In Render, choose **New > Blueprint** and select the repository. Render reads `render.yaml`. Or choose **New > Static Site** and set:
+   - Build Command: `npm ci && npm run build`
+   - Publish Directory: `dist`
+3. Add `NODE_VERSION` (`22`) and the `FIREBASE_*` variables from `.env` in the Render **Environment** tab.
 4. After the first deploy, add your Render URL (`https://your-app.onrender.com`) to Firebase Console > Authentication > Settings > Authorized domains.
 5. Add `https://your-app.onrender.com/__/auth/handler` to the Google OAuth redirect URLs if Google sign-in fails.

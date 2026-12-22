@@ -1,0 +1,30 @@
+{
+    "name": "PreTrack - Smart Study Planner",
+    "short_name": "PreTrack",
+    "description": "Study planner and exam preparation tracker for students.",
+    "id": "/",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone",
+    "display_override": [
+        "window-controls-overlay",
+        "standalone"
+    ],
+    "orientation": "portrait",
+    "background_color": "#050816",
+    "theme_color": "#050816",
+    "icons": [
+        {
+            "src": "android-icon-192x192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "android-icon-512x512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ]
+}

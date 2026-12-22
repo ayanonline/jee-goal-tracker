@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#0c1220">
+
+    <title>Sign In | PreTrack Study Planner</title>
+
+    <!-- SEO -->
+    <meta name="description"
+        content="Sign in to PreTrack to plan daily study goals, run a focus timer, track your study streak and review your progress.">
+    <meta name="keywords" content="PreTrack, study planner, exam preparation tracker, study goals">
+    <meta name="author" content="PreTrack">
+    <meta name="robots" content="index,follow">
+
+    <!-- PWA -->
+    <meta name="application-name" content="PreTrack">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="PreTrack">
+    <meta name="msapplication-TileColor" content="#0c1220">
+    <meta name="msapplication-TileImage" content="/favicon/ms-icon-144x144.png">
+
+    <link rel="manifest" href="/favicon/manifest.json">
+    <link rel="icon" href="/favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon/android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon/android-icon-512x512.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-icon-180x180.png">
+
+    <!-- Fonts and icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/css/app.css">
+    <link rel="stylesheet" href="/css/challenge.css">
+</head>
+
+<body>
+    <!-- Auth Container -->
+    <div id="authContainer" class="auth-container" style="display: none;">
+        <div class="auth-box">
+            <!-- Left Side - Brand Panel -->
+            <aside class="auth-illustration">
+                <a href="/" class="auth-brand" aria-label="PreTrack home">
+                    <img src="/images/logo1.png" alt="" width="44" height="44">
+                    <span>PreTrack</span>
+                </a>
+
+                <div class="auth-pitch">
+                    <h2>Study smarter,<br>one day at a time.</h2>
+                    <p>Plan your goals, focus with a timer, and watch your progress grow.</p>
+                </div>
+
+                <ul class="auth-benefits">
+                    <li><i class="fas fa-bullseye"></i> Daily study goals</li>
+                    <li><i class="fas fa-fire"></i> Study streaks</li>
+                    <li><i class="fas fa-stopwatch"></i> Focus timer</li>
+                    <li><i class="fas fa-chart-simple"></i> Weekly insights</li>
+                </ul>
+            </aside>
+
+            <!-- Right Side - Forms -->
+            <div class="auth-forms-wrapper">
+                <!-- Login Form -->
+                <div class="auth-form active" id="loginForm">
+                    <div class="auth-header">
+                        <h2>Welcome back</h2>
+                        <p>Sign in to continue to your dashboard</p>
+                    </div>
+
+                    <form id="loginFormElement">
+                        <div id="loginMessage" class="auth-message" role="alert"></div>
+
+                        <button type="button" id="googleLoginBtn" class="btn-google">
+                            <img src="https://developers.google.com/identity/images/g-logo.png" alt="" width="20"
+                                height="20">
+                            <span>Continue with Google</span>
+                        </button>
+                        <div class="btn-text divider"><span>or</span></div>
+
+                        <div class="input-group">
+                            <i class="fas fa-envelope" aria-hidden="true"></i>
+                            <input type="email" id="loginEmail" placeholder="Email Address" autocomplete="email"
+                                required>
+                        </div>
+
+                        <div class="input-group">
+                            <i class="fas fa-lock" aria-hidden="true"></i>
+                            <input type="password" id="loginPassword" placeholder="Password"
+                                autocomplete="current-password" required>
+                            <i class="fas fa-eye toggle-password" data-toggle="loginPassword" role="button" tabindex="0"
+                                aria-label="Show password"></i>
+                        </div>
+
+                        <div class="forgot-password">
+                            <a href="#" id="forgotPasswordBtn">Forgot password?</a>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            <span class="btn-text">Sign In</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+
+                        <div class="auth-footer">
+                            Don't have an account?
+                            <a href="#" id="switchToSignup">Sign up</a>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Sign Up Form -->
+                <div class="auth-form" id="signupForm">
+                    <div class="auth-header">
+                        <h2>Create your account</h2>
+                        <p>Start tracking your preparation today</p>
+                    </div>
+
+                    <form id="signupFormElement">
+                        <div id="signupMessage" class="auth-message" role="alert"></div>
+
+                        <button type="button" id="googleSignupBtn" class="btn-google">
+                            <img src="https://developers.google.com/identity/images/g-logo.png" alt="" width="20"
+                                height="20">
+                            <span>Continue with Google</span>
+                        </button>
+                        <div class="btn-text divider"><span>or</span></div>
+
+                        <div class="input-group">
+                            <i class="fas fa-user" aria-hidden="true"></i>
+                            <input type="text" id="signupName" placeholder="Full Name" autocomplete="name" required>
+                        </div>
+
+                        <div class="input-group">
+                            <i class="fas fa-envelope" aria-hidden="true"></i>
+                            <input type="email" id="signupEmail" placeholder="Email Address" autocomplete="email"
+                                required>
+                        </div>
+
+                        <div class="input-group">
+                            <i class="fas fa-lock" aria-hidden="true"></i>
+                            <input type="password" id="signupPassword" placeholder="Create Password"
+                                autocomplete="new-password" required>
+                            <i class="fas fa-eye toggle-password" data-toggle="signupPassword" role="button" tabindex="0"
+                                aria-label="Show password"></i>
+                        </div>
+                        <div class="password-hint">Use 6 or more characters.</div>
+
+                        <div class="input-group">
+                            <i class="fas fa-lock" aria-hidden="true"></i>
+                            <input type="password" id="signupConfirmPassword" placeholder="Confirm Password"
+                                autocomplete="new-password" required>
+                            <i class="fas fa-eye toggle-password" data-toggle="signupConfirmPassword" role="button"
+                                tabindex="0" aria-label="Show password"></i>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            <span class="btn-text">Create Account</span>
+                        </button>
+
+                        <div class="auth-footer">
+                            Already have an account?
+                            <a href="#" id="switchToLogin">Sign In</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="auth-links">
+            <a href="/" class="auth-link"><i class="fas fa-house"></i> Home</a>
+            <a href="/pages/about.html" class="auth-link"><i class="fas fa-info-circle"></i> About</a>
+            <a href="/pages/contactus.html" class="auth-link"><i class="fas fa-envelope"></i> Contact</a>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="mainContent" class="app" style="display: none;">
+        <header class="app-header">
+            <div class="app-header-inner">
+                <a href="/login.html" class="brand" aria-label="PreTrack dashboard">
+                    <img src="/images/logo1.png" alt="" class="header-logo">
+                    <span>PreTrack</span>
+                </a>
+
+                <div class="account-menu">
+                    <button type="button" class="account-trigger" id="accountInfo" aria-haspopup="true"
+                        aria-expanded="false">
+                        <span class="account-avatar" id="accountIcon"><i class="fas fa-user"></i></span>
+                        <span class="account-trigger-text">
+                            <span class="account-caption">Account</span>
+                            <span id="userName">Loading...</span>
+                        </span>
+                        <i class="fas fa-chevron-down account-caret" aria-hidden="true"></i>
+                    </button>
+                    <div class="account-dropdown" id="accountDropdown">
+                        <div class="dropdown-head">
+                            <div class="user-email" id="dropdownUserName">Loading...</div>
+                            <div class="user-email" id="userEmail">user@example.com</div>
+                        </div>
+                        <a href="#settings"><i class="fas fa-gear"></i> Settings</a>
+                        <a href="/pages/about.html"><i class="fas fa-info-circle"></i> About Us</a>
+                        <a href="/pages/contactus.html"><i class="fas fa-envelope"></i> Contact Us</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" id="logoutBtn" class="danger"><i class="fas fa-right-from-bracket"></i> Log out</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Message Container -->
+        <div id="message" class="message" role="status" aria-live="polite"></div>
+
+        <main class="app-main" id="appMain">
+            <header class="topbar">
+                <div class="topbar-title">
+                    <p class="eyebrow" id="chDate"></p>
+                    <h2 id="chHeading">Today's challenge</h2>
+                </div>
+                <div class="top-actions">
+                    <span class="ch-level-badge"><i class="fas fa-star"></i> Level <b id="chLevelBadge">1</b></span>
+                    <div class="pop-wrap">
+                        <button type="button" class="icon-badge-btn" id="chNotifBtn" aria-label="Notifications"
+                            aria-expanded="false">
+                            <i class="fas fa-bell"></i>
+                            <span class="notif-count" id="chNotifCount" hidden>0</span>
+                        </button>
+                        <div class="popover notif-pop" id="chNotifPop" role="dialog"
+                            aria-label="Notifications" hidden></div>
+                    </div>
+                </div>
+            </header>
+
+            <nav class="ch-tabs" id="appTabs" aria-label="App sections">
+                <a class="ch-tab active" href="#dashboard" data-view="dashboard" aria-current="page"><i class="fas fa-house"></i> Dashboard</a>
+                <a class="ch-tab" href="#history" data-view="history"><i class="fas fa-clock-rotate-left"></i> History</a>
+                <a class="ch-tab" href="#reports" data-view="reports"><i class="fas fa-arrow-trend-up"></i> Reports</a>
+                <a class="ch-tab" href="#rewards" data-view="rewards"><i class="fas fa-trophy"></i> Rewards</a>
+                <a class="ch-tab" href="#settings" data-view="settings"><i class="fas fa-gear"></i> Settings</a>
+            </nav>
+
+            <section class="app-view" id="viewDashboard">
+            <!-- Motivational quote: first block of the dashboard -->
+            <div id="chQuoteMount"></div>
+
+            <!-- Greeting -->
+            <section class="hero-card">
+                <div class="hero-copy">
+                    <p class="eyebrow" id="todayLabel">Today</p>
+                    <h1 id="greeting">Welcome back</h1>
+                    <p class="hero-sub" id="heroTip">Set one clear goal and start your focus session.</p>
+                    <div class="hero-actions">
+                        <button id="addGoalBtn" class="btn btn-primary" type="button">
+                            <i class="fas fa-plus"></i> Add study goal
+                        </button>
+                        <a href="#dashboard" class="btn btn-ghost" data-scroll="chTodayMount">
+                            <i class="fas fa-pen-to-square"></i> Log questions
+                        </a>
+                        <a href="#settings" class="btn btn-ghost">
+                            <i class="fas fa-gear"></i> Account settings
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stats -->
+            <section class="stats-grid" aria-label="Study summary">
+                <article class="stat-card">
+                    <span class="stat-icon streak"><i class="fas fa-fire"></i></span>
+                    <div>
+                        <span class="stat-value" id="statStreak">0</span>
+                        <span class="stat-label">Goal streak (days)</span>
+                    </div>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-icon goals"><i class="fas fa-circle-check"></i></span>
+                    <div>
+                        <span class="stat-value" id="statGoals">0 / 0</span>
+                        <span class="stat-label">Goals done today</span>
+                    </div>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-icon hours"><i class="fas fa-clock"></i></span>
+                    <div>
+                        <span class="stat-value" id="statHours">0h</span>
+                        <span class="stat-label">Study hours from done goals</span>
+                    </div>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-icon focus"><i class="fas fa-stopwatch"></i></span>
+                    <div>
+                        <span class="stat-value" id="statFocus">0m</span>
+                        <span class="stat-label">Focus time today</span>
+                    </div>
+                </article>
+            </section>
+
+                <div class="section-head">
+                    <h2>Question practice</h2>
+                    <p>Track the questions you solve today. History and reports use the same data.</p>
+                </div>
+                <div id="chTodayMount"></div>
+
+                <!-- Today's Goals -->
+                <section class="card goals-card">
+                    <div class="card-head">
+                        <div>
+                            <h2>Today's goals</h2>
+                            <p class="progress-stats">
+                                <span id="completedGoals">0</span> of <span id="totalGoals">0</span> goals completed
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="progress-bar" role="progressbar" aria-label="Today's progress" id="progressBar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+
+                    <div class="goal-toolbar">
+                        <div class="search-box">
+                            <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+                            <input type="search" id="goalSearch" placeholder="Search topic or target"
+                                aria-label="Search today's goals">
+                        </div>
+                        <select id="filterSubject" aria-label="Filter by subject">
+                            <option value="all">All subjects</option>
+                        </select>
+                        <div class="filter-chips" role="group" aria-label="Filter by status">
+                            <button type="button" class="chip active" data-status="all">All</button>
+                            <button type="button" class="chip" data-status="pending">Pending</button>
+                            <button type="button" class="chip" data-status="completed">Completed</button>
+                        </div>
+                    </div>
+
+                    <div id="todayGoals">
+                        <p class="no-goals">No goals for today yet. Click Add study goal to start.</p>
+                    </div>
+                </section>
+            </section>
+
+            <section class="app-view" id="viewHistory" hidden>
+                <div class="section-head">
+                    <h2>History</h2>
+                    <p>One calendar for your study goals and question practice. Select a past day to see its details or edit questions.</p>
+                </div>
+                <div id="chHistoryMount"></div>
+            </section>
+
+            <section class="app-view" id="viewReports" hidden>
+                <div class="section-head">
+                    <h2>Goals and study time</h2>
+                    <p>Charts built from the goals you complete.</p>
+                </div>
+            <section class="charts-grid" aria-label="Study charts">
+                <article class="card chart-card priority-card">
+                    <div class="card-head">
+                        <div>
+                            <h2>Study time by subject</h2>
+                            <p class="card-sub">Completed goal hours today</p>
+                        </div>
+                    </div>
+                    <div class="subject-priority-chart">
+                        <div class="chart-container">
+                            <canvas id="subjectPriorityChart" aria-label="Subject priority chart"></canvas>
+                        </div>
+                        <div id="chartLegend" class="chart-legend"></div>
+                    </div>
+                </article>
+
+                <article class="card chart-card">
+                    <div class="card-head">
+                        <div>
+                            <h2>Study hours: last 7 days</h2>
+                            <p class="card-sub">Completed goal hours each day</p>
+                        </div>
+                        <span class="pill-stat" id="weeklyTotal">0h this week</span>
+                    </div>
+                    <div class="chart-wrap">
+                        <canvas id="weeklyChart" aria-label="Weekly activity chart"></canvas>
+                    </div>
+                </article>
+
+                <article class="card chart-card">
+                    <div class="card-head">
+                        <div>
+                            <h2>Study hours: last 14 days</h2>
+                            <p class="card-sub">Daily completed goal hours</p>
+                        </div>
+                    </div>
+                    <div class="chart-wrap">
+                        <canvas id="trendChart" aria-label="Study trend chart"></canvas>
+                    </div>
+                </article>
+            </section>
+
+                <div class="section-head">
+                    <h2>Question practice</h2>
+                    <p>Weekly question totals, subject split, and pace.</p>
+                </div>
+                <div id="chReportsMount"></div>
+            </section>
+
+            <section class="app-view" id="viewRewards" hidden>
+                <div id="chRewardsMount"></div>
+            </section>
+
+            <section class="app-view" id="viewSettings" hidden>
+                <section class="card account-settings-card">
+                    <div class="card-head">
+                        <div>
+                            <h2><i class="fas fa-user-gear"></i> Account</h2>
+                            <p class="card-sub">Change your name or password, export your goals, or sign out.</p>
+                        </div>
+                    </div>
+                    <form id="accountNameForm" class="account-name-form" novalidate>
+                        <label class="settings-label" for="accountNameInput">Your name</label>
+                        <div class="account-name-row">
+                            <input type="text" id="accountNameInput" maxlength="30" placeholder="Enter your name"
+                                autocomplete="name" required>
+                            <button type="submit" id="saveAccountName" class="btn btn-primary">
+                                <i class="fas fa-check"></i> Save name
+                            </button>
+                        </div>
+                        <p id="accountNameMessage" class="account-name-msg" role="status" aria-live="polite"></p>
+                    </form>
+                    <div class="account-settings-info">
+                        <div><span class="settings-label">Email</span><span id="settingsAccountEmail"></span></div>
+                    </div>
+                    <div class="account-settings-actions">
+                        <button type="button" class="btn btn-ghost" data-account-action="password">
+                            <i class="fas fa-key"></i> Change Password
+                        </button>
+                        <button type="button" class="btn btn-ghost" data-account-action="export">
+                            <i class="fas fa-file-csv"></i> Export Goals (CSV)
+                        </button>
+                        <button type="button" class="btn btn-ghost btn-danger-ghost" data-action="sign-out">
+                            <i class="fas fa-right-from-bracket"></i> Sign out
+                        </button>
+                    </div>
+                </section>
+
+                <div class="section-head">
+                    <h2>Study preferences</h2>
+                    <p>Set your daily question target, focus timer, exam countdown, and rewards.</p>
+                </div>
+                <div id="chSettingsMount"></div>
+            </section>
+
+            <footer class="ch-footer">Built for consistency. Your data belongs to your account.</footer>
+            <nav class="mobile-nav" id="appMobileNav" aria-label="App sections">
+                <a class="mnav active" href="#dashboard" data-view="dashboard"><span class="mnav-icon"><i class="fas fa-house"></i></span><span class="mnav-label">Dashboard</span></a>
+                <a class="mnav" href="#history" data-view="history"><span class="mnav-icon"><i class="fas fa-clock-rotate-left"></i></span><span class="mnav-label">History</span></a>
+                <a class="mnav" href="#reports" data-view="reports"><span class="mnav-icon"><i class="fas fa-arrow-trend-up"></i></span><span class="mnav-label">Reports</span></a>
+                <a class="mnav" href="#rewards" data-view="rewards"><span class="mnav-icon"><i class="fas fa-trophy"></i></span><span class="mnav-label">Rewards</span></a>
+                <a class="mnav" href="#settings" data-view="settings"><span class="mnav-icon"><i class="fas fa-gear"></i></span><span class="mnav-label">Settings</span></a>
+            </nav>
+            <button type="button" class="toast" id="chToast" role="status" aria-live="polite" hidden></button>
+        </main>
+    </div>
+
+    <!-- Add Goal Modal -->
+    <div id="addGoalModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="addGoalTitle">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="addGoalTitle">Add Study Goal</h3>
+                <button class="close-btn" id="closeAddGoalModal" type="button" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="goalForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" class="form-control" list="subjectOptions"
+                                placeholder="e.g., Physics" autocomplete="off" required>
+                            <datalist id="subjectOptions">
+                                <option value="Physics"></option>
+                                <option value="Chemistry"></option>
+                                <option value="Mathematics"></option>
+                                <option value="Exams"></option>
+                            </datalist>
+                        </div>
+                        <div class="form-group">
+                            <label for="goalDate">Date</label>
+                            <input type="date" id="goalDate" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="topic">Topic</label>
+                        <input type="text" id="topic" placeholder="e.g., Electrostatics, Organic Chemistry" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="target">Target</label>
+                        <input type="text" id="target" placeholder="e.g., Solve 30 problems, Complete 2 chapters"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label for="time">Planned Time (hours)</label>
+                        <input type="number" id="time" min="0.25" step="0.25" placeholder="e.g., 2.5" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" id="cancelAddGoal" class="btn btn-ghost">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Add Goal</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Goal Modal -->
+    <div id="editGoalModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="editGoalTitle">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="editGoalTitle">Edit Goal</h3>
+                <button class="close-btn" id="closeEditModal" type="button" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="editGoalForm">
+                    <input type="hidden" id="editGoalId">
+                    <div class="form-group">
+                        <label for="editSubject">Subject</label>
+                        <input type="text" id="editSubject" class="form-control" list="subjectOptions"
+                            placeholder="e.g., Physics" autocomplete="off" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editTopic">Topic</label>
+                        <input type="text" id="editTopic" placeholder="e.g., Electrostatics, Organic Chemistry"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editTarget">Target</label>
+                        <input type="text" id="editTarget" placeholder="e.g., Solve 30 problems, Complete 2 chapters"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editTime">Planned Time (hours)</label>
+                        <input type="number" id="editTime" min="0.25" step="0.25" placeholder="e.g., 2.5" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" id="cancelEdit" class="btn btn-ghost">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div id="changePasswordModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="changePasswordTitle">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="changePasswordTitle">Change Password</h3>
+                <button class="close-btn" id="closePasswordModal" type="button" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="changePasswordForm">
+                    <div class="form-group">
+                        <label for="currentPassword">Current Password</label>
+                        <input type="password" id="currentPassword" placeholder="Enter current password"
+                            autocomplete="current-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newPassword">New Password</label>
+                        <input type="password" id="newPassword" placeholder="Enter new password"
+                            autocomplete="new-password" required>
+                        <small>Use at least 6 characters.</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="changePasswordConfirm">Confirm New Password</label>
+                        <input type="password" id="changePasswordConfirm" placeholder="Confirm new password"
+                            autocomplete="new-password" required>
+                    </div>
+
+                    <div id="passwordChangeMessage" class="message" role="alert"></div>
+
+                    <div class="modal-footer">
+                        <button id="submitPasswordChange" class="btn btn-primary" type="submit">Update Password</button>
+                        <button id="cancelPasswordChange" class="btn btn-ghost" type="button">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Day Modal -->
+    <div id="editDayModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="editDayTitle">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="editDayTitle">Edit Question History</h3>
+                <button class="close-btn" id="closeEditDayModal" type="button" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="editDayForm">
+                    <input type="hidden" id="editDayDate">
+                    <p class="form-group"><b id="editDayLabel"></b></p>
+                    <div class="form-group">
+                        <label for="editDayPhysics">Physics questions</label>
+                        <input type="number" id="editDayPhysics" min="0" max="10000" step="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editDayChemistry">Chemistry questions</label>
+                        <input type="number" id="editDayChemistry" min="0" max="10000" step="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editDayMathematics">Mathematics questions</label>
+                        <input type="number" id="editDayMathematics" min="0" max="10000" step="1" required>
+                    </div>
+                    <p class="form-group"><small id="editDayHint">Total: 0 questions</small></p>
+                    <div class="form-actions">
+                        <button type="button" id="cancelEditDay" class="btn btn-ghost">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+    <!-- App scripts -->
+    <script src="/config.js"></script>
+    <script src="/js/firebase-config.js"></script>
+    <script src="/js/auth.js"></script>
+    <script type="module">
+        import subjectChart from "/js/chart.js";
+        window.subjectChart = subjectChart;
+    </script>
+    <script type="module" src="/js/app.js"></script>
+    <script src="/js/challenge.js" defer></script>
+    <script src="/js/sw-register.js" defer></script>
+</body>
+
+</html>

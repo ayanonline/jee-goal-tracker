@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Environment files with secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+npm-debug.log*
+*.log
+
+# Freebuff Desktop files
+.freebuff/
+
+# OS files
+.DS_Store
+Thumbs.db

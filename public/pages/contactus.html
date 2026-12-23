@@ -5,13 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
     <meta name="color-scheme" content="dark">
-    <meta name="theme-color" content="#0f1828">
+    <meta name="theme-color" content="#0c0d0f">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="description" content="Contact us for any inquiries or feedback about PreTrack.">
+    <meta name="description" content="Contact the PreTrack team for help, feedback, bug reports or feature ideas. We usually reply within 24 hours.">
     <meta name="keywords" content="PreTrack, contact us, support, feedback">
     <meta name="author" content="PreTrack">
+    <meta name="robots" content="index,follow">
 
     <title>Contact Us | PreTrack</title>
 
@@ -24,80 +25,174 @@
     <!-- Fonts and icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <!-- EmailJS -->
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
     <!-- Styles -->
+    <link rel="stylesheet" href="/css/landing.css">
     <link rel="stylesheet" href="/css/contact.css">
 </head>
 
-<body>
-    <main class="card">
-        <div class="logo" aria-hidden="true"><i class="fa-solid fa-envelope"></i></div>
-        <h1>Contact Us</h1>
-        <p class="subtitle">We'd love to hear your feedback about PreTrack.</p>
+<body class="contact-page">
+    <div class="background" aria-hidden="true"></div>
 
-        <form id="contactForm">
-            <div class="field">
-                <label for="name">Name</label>
-                <div class="input">
-                    <i class="fa-solid fa-user" aria-hidden="true"></i>
-                    <input id="name" name="name" autocomplete="name" required placeholder="Your Name">
-                </div>
-            </div>
-
-            <div class="field">
-                <label for="email">Email</label>
-                <div class="input">
-                    <i class="fa-solid fa-envelope" aria-hidden="true"></i>
-                    <input id="email" name="email" type="email" autocomplete="email" required placeholder="your@email.com">
-                </div>
-            </div>
-
-            <div class="field">
-                <label for="subject">Subject</label>
-                <div class="input">
-                    <i class="fa-solid fa-tag" aria-hidden="true"></i>
-                    <input id="subject" name="subject" required placeholder="Subject">
-                </div>
-            </div>
-
-            <div class="field">
-                <label for="message">Message</label>
-                <div class="input">
-                    <i class="fa-solid fa-comment message-icon" aria-hidden="true"></i>
-                    <textarea id="message" name="message" required placeholder="Write your message..."></textarea>
-                </div>
-            </div>
-
-            <button id="sendBtn" type="submit"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
-            <div id="status" role="status" aria-live="polite"></div>
-        </form>
-
-        <div class="social-links">
-            <a href="https://www.instagram.com/pretrack.xyz/" target="_blank" rel="noopener noreferrer"
-                class="instagram">
-                <i class="fab fa-instagram"></i>
-                @pretrack.xyz
+    <header>
+        <nav class="navbar" aria-label="Main navigation">
+            <a href="/" class="logo" aria-label="PreTrack Home">
+                <img src="/images/logo1.png" width="42" height="42" alt="PreTrack Logo">
+                <span>PreTrack</span>
             </a>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/pages/about.html">About</a></li>
+                <li><a href="/pages/privacy.html">Privacy</a></li>
+                <li><a href="/pages/contactus.html" aria-current="page">Contact</a></li>
+                <li><a href="/login.html" class="primary-btn">Sign In</a></li>
+            </ul>
+        </nav>
+    </header>
 
-            <a href="https://x.com/pretrack_xyz" target="_blank" rel="noopener noreferrer" class="twitter">
-                <i class="fab fa-x-twitter"></i>
-                @pretrack_xyz
-            </a>
+    <main id="contactMain">
+        <div class="ct-wrap">
+            <div class="ct-hero">
+                <span class="ct-eyebrow"><i class="fa-regular fa-comments" aria-hidden="true"></i> Contact PreTrack</span>
+                <h1>Let's talk about your <span class="ct-grad">study goals.</span></h1>
+                <p>Found a bug, have an idea, or need help with your account? Send a message below. We read every
+                    message and usually reply within 24 hours.</p>
+            </div>
+
+            <div class="ct-layout">
+                <aside class="ct-info" aria-label="Contact details">
+                    <div class="ct-info-card">
+                        <span class="ct-icon" aria-hidden="true"><i class="fa-solid fa-envelope"></i></span>
+                        <div>
+                            <small>Email</small>
+                            <a href="mailto:pretrack001@gmail.com">pretrack001@gmail.com</a>
+                        </div>
+                    </div>
+                    <div class="ct-info-card">
+                        <span class="ct-icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
+                        <div>
+                            <small>Based in</small>
+                            <span>Kolkata, India</span>
+                        </div>
+                    </div>
+                    <div class="ct-info-card">
+                        <span class="ct-icon" aria-hidden="true"><i class="fa-solid fa-clock"></i></span>
+                        <div>
+                            <small>Reply time</small>
+                            <span>Usually within 24 hours</span>
+                        </div>
+                    </div>
+
+                    <div class="ct-socials">
+                        <a href="https://www.instagram.com/pretrack.xyz/" target="_blank" rel="noopener noreferrer"
+                            class="ct-social ct-instagram">
+                            <i class="fab fa-instagram" aria-hidden="true"></i>
+                            <span><small>Instagram</small>@pretrack.xyz</span>
+                        </a>
+                        <a href="https://x.com/pretrack_xyz" target="_blank" rel="noopener noreferrer"
+                            class="ct-social ct-x">
+                            <i class="fab fa-x-twitter" aria-hidden="true"></i>
+                            <span><small>X (Twitter)</small>@pretrack_xyz</span>
+                        </a>
+                    </div>
+
+                    <p class="ct-note">
+                        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                        For account problems, write from the email you use to sign in. It helps us find your account
+                        faster.
+                    </p>
+                </aside>
+
+                <div class="ct-form-card">
+                    <div class="ct-form-head">
+                        <h2>Send a message</h2>
+                        <p>Fill in the form and we will get back to you by email.</p>
+                    </div>
+
+                    <form id="contactForm">
+                        <div class="ct-row">
+                            <div class="ct-field">
+                                <label for="name">Name</label>
+                                <div class="ct-input">
+                                    <i class="fa-solid fa-user" aria-hidden="true"></i>
+                                    <input id="name" name="name" autocomplete="name" required
+                                        placeholder="Your name" maxlength="80">
+                                </div>
+                            </div>
+
+                            <div class="ct-field">
+                                <label for="email">Email</label>
+                                <div class="ct-input">
+                                    <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                                    <input id="email" name="email" type="email" autocomplete="email" required
+                                        placeholder="you@email.com" maxlength="120">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="ct-field">
+                            <label for="subject">Subject</label>
+                            <div class="ct-input">
+                                <i class="fa-solid fa-tag" aria-hidden="true"></i>
+                                <input id="subject" name="subject" required placeholder="What is this about?"
+                                    maxlength="120">
+                            </div>
+                        </div>
+
+                        <div class="ct-field">
+                            <label for="message">Message</label>
+                            <div class="ct-input">
+                                <i class="fa-solid fa-comment ct-message-icon" aria-hidden="true"></i>
+                                <textarea id="message" name="message" required maxlength="2000"
+                                    placeholder="Write your message here..."></textarea>
+                            </div>
+                        </div>
+
+                        <button id="sendBtn" type="submit">
+                            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Send Message
+                        </button>
+                        <div id="status" role="status" aria-live="polite"></div>
+                    </form>
+                </div>
+            </div>
         </div>
-
-        <div class="info">
-            <div><i class="fa-solid fa-envelope" aria-hidden="true"></i> pretrack001@gmail.com</div>
-            <div><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Kolkata, India</div>
-            <div><i class="fa-solid fa-clock" aria-hidden="true"></i> We usually reply within 24 hours.</div>
-        </div>
-
-        <a class="back" href="/">← Back to Home</a>
     </main>
+
+    <footer>
+        <div class="footer">
+            <div>
+                <h3>PreTrack</h3>
+                <p>
+                    Smart study planner for students preparing for school, board and competitive examinations.
+                </p>
+            </div>
+            <div>
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/pages/about.html">About</a></li>
+                    <li><a href="/pages/privacy.html">Privacy Policy</a></li>
+                    <li><a href="/pages/terms.html">Terms</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Follow Us</h3>
+                <ul>
+                    <li><a href="https://www.instagram.com/pretrack.xyz/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+                    <li><a href="https://x.com/pretrack_xyz" target="_blank" rel="noopener noreferrer">X (Twitter)</a></li>
+                    <li><a href="mailto:pretrack001@gmail.com">Email</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 PreTrack. All Rights Reserved.</p>
+        </div>
+    </footer>
 
     <script src="/js/contact.js" defer></script>
 </body>

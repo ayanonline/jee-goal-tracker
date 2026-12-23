@@ -82,7 +82,7 @@
     /* Reveal cards when they enter the viewport */
     function setupReveal() {
         const items = document.querySelectorAll(
-            ".section-head, .exam-card, .subject-card, .feature, .feature-challenge, .resource-card, .faq-item, .cta-box"
+            ".section-head, .exam-card, .subject-card, .subject-note, .feature, .feature-challenge, .resource-card, .faq-item, .cta-box"
         );
 
         if (reduceMotion || !("IntersectionObserver" in window)) return;

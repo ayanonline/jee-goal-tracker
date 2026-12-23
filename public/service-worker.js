@@ -1,4 +1,4 @@
-const CACHE_NAME = "pretrack-v22";
+const CACHE_NAME = "pretrack-v35";
 
 const STATIC_FILES = [
     "/",
@@ -8,6 +8,7 @@ const STATIC_FILES = [
     "/css/home.css",
     "/css/app.css",
     "/css/challenge.css",
+    "/css/workspace.css",
     "/js/landing.js",
     "/js/firebase-config.js",
     "/js/auth.js",
@@ -17,7 +18,9 @@ const STATIC_FILES = [
     "/js/sw-register.js",
     "/favicon/android-icon-192x192.png",
     "/favicon/manifest.json",
-    "/images/app-wallpaper.jpg"
+    "/images/app-wallpaper.jpg",
+    "/images/site-background.webp",
+    "/images/hero-banner.webp"
 ];
 
 self.addEventListener("install", (event) => {

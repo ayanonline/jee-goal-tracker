@@ -1,19 +1,19 @@
 // Dashboard charts for PreTrack: subject priority, weekly activity and study trend.
 // Subject priority shows today's completed hours per subject. Supports any subject name.
 const KNOWN_COLORS = {
-    Physics: "#74b3d6",
+    Physics: "#f97316",
     Chemistry: "#56b892",
-    Mathematics: "#a78ac9",
-    Exams: "#d99f45"
+    Mathematics: "#fbbf24",
+    Exams: "#d97706"
 };
 
 const FALLBACK_COLORS = [
-    "#c98fae", "#7fa8ec", "#e0b25c", "#57b0a6",
-    "#d89a63", "#57a99c", "#dd8590", "#6cc79c"
+    "#fb923c", "#f59e0b", "#ea580c", "#56b892",
+    "#fbbf24", "#fdba74", "#dd8590", "#d97706"
 ];
 
 const GRID_COLOR = "rgba(255, 255, 255, 0.07)";
-const TICK_COLOR = "#8b98b8";
+const TICK_COLOR = "#a1a1aa";
 
 function subjectColor(subject) {
     const name = String(subject || "");
@@ -28,13 +28,13 @@ function subjectColor(subject) {
 
 function tooltipOptions() {
     return {
-        backgroundColor: "rgba(8, 13, 31, 0.95)",
+        backgroundColor: "rgba(9, 10, 12, 0.95)",
         borderColor: "rgba(255, 255, 255, 0.12)",
         borderWidth: 1,
         padding: 12,
         cornerRadius: 10,
         titleColor: "#ffffff",
-        bodyColor: "#cfd8ea",
+        bodyColor: "#d4d4d8",
         displayColors: false
     };
 }
@@ -187,7 +187,7 @@ class DashboardCharts {
             datasets: [{
                 data: entries.map(([, hours]) => hours),
                 backgroundColor: entries.map(([subject]) => subjectColor(subject)),
-                borderColor: "rgba(5, 8, 22, 0.9)",
+                borderColor: "rgba(16, 17, 20, 0.9)",
                 borderWidth: 3,
                 hoverOffset: 8
             }]
@@ -205,9 +205,9 @@ class DashboardCharts {
             datasets: [{
                 data: list.map((day) => Number(day.hours) || 0),
                 backgroundColor: list.map((day) =>
-                    day.isToday ? "#6cc5cf" : "rgba(129, 140, 248, 0.72)"
+                    day.isToday ? "#fb923c" : "rgba(251, 146, 60, 0.72)"
                 ),
-                hoverBackgroundColor: "#7aa2f0",
+                hoverBackgroundColor: "#fb923c",
                 borderRadius: 8,
                 borderSkipped: false,
                 maxBarThickness: 34
@@ -257,15 +257,15 @@ class DashboardCharts {
             labels: list.map((day) => day.label),
             datasets: [{
                 data: list.map((day) => Number(day.hours) || 0),
-                borderColor: "#57a99c",
-                backgroundColor: "rgba(167, 139, 250, 0.16)",
+                borderColor: "#ea580c",
+                backgroundColor: "rgba(249, 115, 22, 0.16)",
                 fill: true,
                 tension: 0.4,
                 borderWidth: 2.5,
                 pointRadius: 2.5,
                 pointHoverRadius: 5,
-                pointBackgroundColor: "#57a99c",
-                pointBorderColor: "#0e1828",
+                pointBackgroundColor: "#ea580c",
+                pointBorderColor: "#0c0d0f",
                 pointBorderWidth: 1.5
             }]
         };

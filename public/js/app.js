@@ -11,15 +11,15 @@ const appState = {
 };
 
 const KNOWN_SUBJECT_COLORS = {
-    Physics: "#74b3d6",
+    Physics: "#f97316",
     Chemistry: "#56b892",
-    Mathematics: "#a78ac9",
-    Exams: "#d99f45"
+    Mathematics: "#fbbf24",
+    Exams: "#d97706"
 };
 
 const FALLBACK_SUBJECT_COLORS = [
-    "#c98fae", "#7fa8ec", "#e0b25c", "#57b0a6",
-    "#d89a63", "#57a99c", "#dd8590", "#6cc79c"
+    "#fb923c", "#f59e0b", "#ea580c", "#56b892",
+    "#fbbf24", "#fdba74", "#dd8590", "#d97706"
 ];
 
 const TIMER_MODES = {
@@ -225,6 +225,9 @@ async function refreshData() {
         showMessage("Could not load your goals. Please refresh and try again.", true);
     }
 }
+
+// Let the workspace module read upcoming and pending goals without a second Firestore query.
+window.pretrackGetGoals = () => appState.allGoals.slice();
 
 function goalDaysSummary(goals) {
     return goals.reduce((acc, goal) => {
@@ -1130,20 +1133,28 @@ function setupAuthObserver() {
     });
 }
 
-/* One page, combined sections: Dashboard, History, Reports, Rewards, Settings. */
-const APP_VIEWS = ["dashboard", "history", "reports", "rewards", "settings"];
+/* Five primary destinations: Home, Study Plan, Goals, Analytics, Profile. */
+const APP_VIEWS = ["home", "study", "goals", "analytics", "profile"];
 const VIEW_ELEMENTS = {
-    dashboard: "viewDashboard",
-    history: "viewHistory",
-    reports: "viewReports",
-    rewards: "viewRewards",
-    settings: "viewSettings"
+    home: "viewHome",
+    study: "viewStudy",
+    goals: "viewGoals",
+    analytics: "viewAnalytics",
+    profile: "viewProfile"
+};
+const VIEW_ALIASES = {
+    dashboard: "home",
+    history: "analytics",
+    reports: "analytics",
+    rewards: "goals",
+    settings: "profile",
+    challenge: "goals"
 };
 
 function currentAppView() {
-    const hash = (window.location.hash || "").replace("#", "");
-    if (hash === "challenge") return "dashboard";
-    return APP_VIEWS.includes(hash) ? hash : "dashboard";
+    const raw = (window.location.hash || "").replace("#", "").split("/")[0];
+    const hash = VIEW_ALIASES[raw] || raw;
+    return APP_VIEWS.includes(hash) ? hash : "home";
 }
 
 function applyAppView() {
@@ -1154,15 +1165,21 @@ function applyAppView() {
         if (section) section.hidden = name !== view;
     });
 
-    document.querySelectorAll("[data-view]").forEach((link) => {
+    document.querySelectorAll("a[data-view]").forEach((link) => {
+        // Primary navigation (sidebar and mobile bar) follows the active view.
+        // Secondary tool links only jump to a tool and stay unhighlighted.
+        const isPrimary = link.classList.contains("mnav") || link.classList.contains("ws-nav-item");
+        if (!isPrimary && link.dataset.subtab) return;
         const isActive = link.dataset.view === view;
         link.classList.toggle("active", isActive);
         if (isActive) link.setAttribute("aria-current", "page");
         else link.removeAttribute("aria-current");
     });
 
-    if (view === "reports") {
-        window.setTimeout(() => window.subjectChart?.resize?.(), 0);
+    if (view === "analytics") {
+        updateChart();
+        renderWeeklyActivity();
+        window.setTimeout(() => window.subjectChart?.resize?.(), 60);
     }
 
     window.scrollTo({ top: 0 });

@@ -3,16 +3,17 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
     <meta name="color-scheme" content="dark">
-    <meta name="theme-color" content="#0c1220">
-    <meta name="description"
-        content="Learn about the mission and story behind PreTrack, a smart study planner that helps students track exam preparation progress.">
-    <meta name="keywords" content="PreTrack, study planner, exam preparation tracker, daily goals, about PreTrack">
-    <meta name="author" content="Ayan Sarkar">
+    <meta name="theme-color" content="#0c0d0f">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="description"
+        content="Learn about the mission and story behind PreTrack, a free smart study planner that helps students track exam preparation progress.">
+    <meta name="keywords" content="PreTrack, study planner, exam preparation tracker, daily goals, about PreTrack">
+    <meta name="author" content="Ayan Sarkar">
+    <meta name="robots" content="index,follow">
 
     <title>About Us | PreTrack Study Planner</title>
 
@@ -21,13 +22,13 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon/android-icon-192x192.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-icon-180x180.png">
-    <meta name="msapplication-TileColor" content="#0c1220">
+    <meta name="msapplication-TileColor" content="#0c0d0f">
     <meta name="msapplication-TileImage" content="/favicon/ms-icon-144x144.png">
 
     <!-- Fonts and icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <!-- Ads -->
@@ -36,92 +37,149 @@
     <meta name="google-adsense-account" content="ca-pub-9493995254443818">
 
     <!-- Styles -->
-    <link rel="stylesheet" href="/css/app.css">
+    <link rel="stylesheet" href="/css/landing.css">
+    <link rel="stylesheet" href="/css/about.css">
 </head>
 
-<body>
-    <header class="app-header">
-        <div class="app-header-inner">
-            <a href="/" class="brand" aria-label="PreTrack home">
-                <img src="/images/logo1.png" alt="" class="header-logo">
+<body class="about-page">
+    <div class="background" aria-hidden="true"></div>
+
+    <header>
+        <nav class="navbar" aria-label="Main navigation">
+            <a href="/" class="logo" aria-label="PreTrack Home">
+                <img src="/images/logo1.png" width="42" height="42" alt="PreTrack Logo">
                 <span>PreTrack</span>
             </a>
-            <div class="account-menu">
-                <div class="account-icon" aria-label="Menu" role="button" tabindex="0" aria-haspopup="true"
-                    aria-expanded="false">
-                    <i class="fas fa-bars"></i>
-                </div>
-                <div class="account-dropdown">
-                    <a href="/"><i class="fas fa-house"></i> Home</a>
-                    <a href="/login.html"><i class="fas fa-right-to-bracket"></i> Sign In</a>
-                    <a href="contactus.html"><i class="fas fa-envelope"></i> Contact Us</a>
-                </div>
-            </div>
-        </div>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/pages/about.html" aria-current="page">About</a></li>
+                <li><a href="/pages/privacy.html">Privacy</a></li>
+                <li><a href="/pages/contactus.html">Contact</a></li>
+                <li><a href="/login.html" class="primary-btn">Sign In</a></li>
+            </ul>
+        </nav>
     </header>
 
-    <section class="about-section">
-        <div class="about-container">
-            <div class="about-content">
-                <div class="about-header">
-                    <h1>About PreTrack</h1>
-                    <p>
-                        Learn how PreTrack was created to support students in their exam preparation by helping
-                        them track daily goals and stay consistent.
-                    </p>
+    <main id="aboutMain">
+        <div class="ab-wrap">
+            <div class="ab-hero">
+                <span class="ab-eyebrow"><i class="fa-solid fa-rocket" aria-hidden="true"></i> About PreTrack</span>
+                <h1>Built by a student, <span class="ab-grad">for students.</span></h1>
+                <p>PreTrack started as one student's way to stay consistent in JEE preparation. Today it is a free
+                    study planner for every student who wants to plan daily goals, track progress and build better
+                    study habits.</p>
+            </div>
+
+            <div class="ab-stats">
+                <div class="ab-stat">
+                    <span class="ab-icon" aria-hidden="true"><i class="fa-solid fa-seedling"></i></span>
+                    <div><b>2025</b><span>Year founded</span></div>
                 </div>
-
-                <div class="about-grid">
-                    <div class="about-text">
-                        <h2>Our Mission</h2>
-                        <p>
-                            At PreTrack, our mission is to simplify your exam preparation by helping you stay
-                            organized, consistent, and motivated. We understand the importance of daily discipline
-                            and structured tracking, especially when aiming for top colleges.
-                        </p>
-                        <p>
-                            Founded in 2025, PreTrack evolved from a personal tool to a public platform designed to
-                            help students monitor their daily goals, track progress, and build better habits during
-                            their preparation journey.
-                        </p>
-
-                        <div class="owner-details">
-                            <h3>About the Founder</h3>
-                            <p>
-                                Hi, I'm Ayan Sarkar, the creator of PreTrack. As a JEE aspirant and tech enthusiast,
-                                I built this tool to stay accountable in my own preparation. Soon, I realized it
-                                could help others too. PreTrack is my way of contributing to the student community
-                                striving for success in one of the toughest exams in India.
-                            </p>
-
-                            <div class="contact-info">
-                                <h3>Get In Touch</h3>
-                                <div class="contact-links">
-                                    <a class="contact-link" href="mailto:pretrack001@gmail.com">
-                                        <i class="fas fa-envelope"></i> pretrack001@gmail.com
-                                    </a>
-                                    <a class="contact-link" href="https://x.com/pretrack_xyz" target="_blank"
-                                        rel="noopener noreferrer">
-                                        <i class="fab fa-x-twitter"></i> @pretrack_xyz
-                                    </a>
-                                    <a class="contact-link" href="https://www.instagram.com/pretrack.xyz/" target="_blank"
-                                        rel="noopener noreferrer">
-                                        <i class="fab fa-instagram"></i> @pretrack.xyz
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="about-image">
-                        <img src="/images/ayan.jpg" alt="Ayan Sarkar, Creator of PreTrack">
-                    </div>
+                <div class="ab-stat">
+                    <span class="ab-icon" aria-hidden="true"><i class="fa-solid fa-gift"></i></span>
+                    <div><b>Free</b><span>For every student</span></div>
+                </div>
+                <div class="ab-stat">
+                    <span class="ab-icon" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></span>
+                    <div><b>Every exam</b><span>JEE, NEET, WBJEE, CUET, boards</span></div>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <script src="/js/account-menu.js"></script>
+            <div class="ab-layout">
+                <div class="ab-card ab-story">
+                    <h2><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Our mission</h2>
+                    <p>At PreTrack, our mission is to make exam preparation simpler. We help you stay organized,
+                        consistent and motivated. Daily discipline and clear tracking matter most when you aim for a
+                        top college.</p>
+                    <p>PreTrack began in 2025 as a personal tool. It grew into a public platform that helps students
+                        set daily goals, record their progress and build steady study habits through their whole
+                        preparation journey.</p>
+
+                    <h2><i class="fa-solid fa-list-check" aria-hidden="true"></i> What you can do with PreTrack</h2>
+                    <ul class="ab-list">
+                        <li>
+                            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                            <span><b>Plan your day:</b> set study goals for today or any date, and tick them off as you finish.</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                            <span><b>Log questions by subject:</b> join the 100 Questions Challenge and watch your daily count grow.</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                            <span><b>Focus with a timer:</b> set a focus length from 1 to 180 minutes, with short and long breaks.</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                            <span><b>Revise on time:</b> keep a revision list that tells you what is due today.</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                            <span><b>See your progress:</b> check charts, streaks and weekly reports, and export your data any time.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <aside class="ab-card ab-founder">
+                    <div class="ab-founder-photo">
+                        <img src="/images/ayan.jpg" width="320" height="320" loading="lazy"
+                            alt="Ayan Sarkar, creator of PreTrack">
+                    </div>
+                    <h3>Ayan Sarkar</h3>
+                    <span class="ab-role">Creator of PreTrack</span>
+                    <p class="ab-quote">"As a JEE aspirant and tech enthusiast, I built this tool to stay accountable
+                        in my own preparation. Soon I saw it could help other students too."</p>
+
+                    <div class="ab-links">
+                        <a href="mailto:pretrack001@gmail.com">
+                            <i class="fa-solid fa-envelope" aria-hidden="true"></i> pretrack001@gmail.com
+                        </a>
+                        <a href="https://x.com/pretrack_xyz" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-x-twitter" aria-hidden="true"></i> @pretrack_xyz
+                        </a>
+                        <a href="https://www.instagram.com/pretrack.xyz/" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-instagram ab-instagram" aria-hidden="true"></i> @pretrack.xyz
+                        </a>
+                    </div>
+
+                    <a class="ab-cta" href="/pages/contactus.html">
+                        <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Send a message
+                    </a>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer">
+            <div>
+                <h3>PreTrack</h3>
+                <p>
+                    Smart study planner for students preparing for school, board and competitive examinations.
+                </p>
+            </div>
+            <div>
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/pages/contactus.html">Contact</a></li>
+                    <li><a href="/pages/privacy.html">Privacy Policy</a></li>
+                    <li><a href="/pages/terms.html">Terms</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Follow Us</h3>
+                <ul>
+                    <li><a href="https://www.instagram.com/pretrack.xyz/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+                    <li><a href="https://x.com/pretrack_xyz" target="_blank" rel="noopener noreferrer">X (Twitter)</a></li>
+                    <li><a href="mailto:pretrack001@gmail.com">Email</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 PreTrack. All Rights Reserved.</p>
+        </div>
+    </footer>
 </body>
 
 </html>

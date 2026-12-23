@@ -1265,12 +1265,13 @@
         const streak = calcStreak(state.history, today);
         const level = levelInfo(p.xp);
         const focusMin = focusFor(today).minutes;
+        const focusTotal = (p.focusLog || []).reduce((sum, s) => sum + s.minutes, 0);
         const studyMin = Math.round(dayStudyHours(today) * 60);
         const weekHours = daySeries(startOfWeek(today), today).reduce((sum, d) => sum + d.hours, 0);
         return `<div class="ws-kpi-strip" aria-label="Today at a glance">
             <article class="ws-kpi"><span class="ws-kpi-icon"><i class="fas fa-fire"></i></span><div><b>${streak} ${streak === 1 ? "day" : "days"}</b><small>Question streak</small></div></article>
             <article class="ws-kpi"><span class="ws-kpi-icon amber"><i class="fas fa-clock"></i></span><div><b>${fmtMinutes(studyMin)}</b><small>Today · ${fmtHours(weekHours)}h this week</small></div></article>
-            <article class="ws-kpi"><span class="ws-kpi-icon green"><i class="fas fa-stopwatch"></i></span><div><b>${fmtMinutes(focusMin)}</b><small>Focus time today</small></div></article>
+            <article class="ws-kpi"><span class="ws-kpi-icon green"><i class="fas fa-stopwatch"></i></span><div><b>${fmtMinutes(focusTotal)}</b><small>Focus time total${focusMin > 0 ? ` · ${fmtMinutes(focusMin)} today` : ""}</small></div></article>
             <article class="ws-kpi"><span class="ws-kpi-icon neutral"><i class="fas fa-star"></i></span><div><b>Level ${level.level}</b><small>${fmtNum(p.xp)} XP total</small></div></article>
         </div>`;
     }

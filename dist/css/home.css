@@ -745,6 +745,72 @@ summary:focus-visible {
 }
 
 /*==============================
+  STUDY TIPS
+==============================*/
+.tips-grid {
+    width: min(1250px, 92%);
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.tip-card {
+    padding: 32px;
+    border-radius: 24px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    scroll-margin-top: 96px;
+    transition: transform var(--ease), border-color var(--ease), box-shadow var(--ease);
+}
+
+.tip-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(249, 115, 22, .45);
+    box-shadow: var(--shadow);
+}
+
+.tip-step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 18px;
+    border-radius: 14px;
+    background: rgba(249, 115, 22, .16);
+    border: 1px solid rgba(249, 115, 22, .32);
+    color: #fdba74;
+    font-family: var(--heading);
+    font-size: .92rem;
+    font-weight: 800;
+}
+
+.tip-card h3 {
+    font-size: 1.18rem;
+    margin-bottom: 12px;
+}
+
+.tip-card p {
+    color: var(--muted);
+    font-size: .94rem;
+    line-height: 1.8;
+}
+
+.faq-item p a {
+    color: #fb923c;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.faq-item p a:hover {
+    color: #fff;
+}
+
+/*==============================
   FAQ
 ==============================*/
 .faq {
@@ -1061,7 +1127,8 @@ footer {
     }
 
     .subject-grid,
-    .resources-grid {
+    .resources-grid,
+    .tips-grid {
         grid-template-columns: 1fr;
     }
 
@@ -1138,7 +1205,8 @@ footer {
     .feature:hover,
     .subject-card:hover,
     .exam-card:hover,
-    .resource-card:hover {
+    .resource-card:hover,
+    .tip-card:hover {
         transform: none;
     }
 }

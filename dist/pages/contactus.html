@@ -9,18 +9,47 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="description" content="Contact the PreTrack team for help, feedback, bug reports or feature ideas. We usually reply within 24 hours.">
-    <meta name="keywords" content="PreTrack, contact us, support, feedback">
+    <meta name="application-name" content="PreTrack">
+    <meta name="apple-mobile-web-app-title" content="PreTrack">
+    <meta name="description" content="Contact the PreTrack team for study planner help, account support, feedback, bug reports or feature ideas. We usually reply within 24 hours.">
+    <meta name="keywords" content="PreTrack, contact us, support, feedback, bug report">
     <meta name="author" content="PreTrack">
     <meta name="robots" content="index,follow">
+    <meta name="googlebot" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="https://pretrack.xyz/pages/contactus.html">
 
-    <title>Contact Us | PreTrack</title>
+    <title>Contact Us | PreTrack Smart Study Planner</title>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="PreTrack">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Contact Us | PreTrack Smart Study Planner">
+    <meta property="og:description"
+        content="Get help with your PreTrack account, report bugs, or share feedback. We usually reply within 24 hours.">
+    <meta property="og:url" content="https://pretrack.xyz/pages/contactus.html">
+    <meta property="og:image" content="https://pretrack.xyz/images/logo1.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="500">
+    <meta property="og:image:height" content="500">
+    <meta property="og:image:alt" content="PreTrack logo">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Contact Us | PreTrack Smart Study Planner">
+    <meta name="twitter:description"
+        content="Reach the PreTrack team for support, feedback, or feature ideas. Replies usually arrive within 24 hours.">
+    <meta name="twitter:image" content="https://pretrack.xyz/images/logo1.png">
+    <meta name="twitter:image:alt" content="PreTrack logo">
 
     <link rel="manifest" href="/favicon/manifest.json">
     <link rel="icon" href="/favicon/favicon.ico">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon/android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon/android-icon-512x512.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-icon-180x180.png">
+    <meta name="msapplication-TileColor" content="#0c0d0f">
+    <meta name="msapplication-TileImage" content="/favicon/ms-icon-144x144.png">
 
     <!-- Fonts and icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,15 +57,67 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
+    <!-- Ads -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9493995254443818"
+        crossorigin="anonymous"></script>
+    <meta name="google-adsense-account" content="ca-pub-9493995254443818">
+
     <!-- EmailJS -->
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
 
     <!-- Styles -->
     <link rel="stylesheet" href="/css/landing.css">
     <link rel="stylesheet" href="/css/contact.css">
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ContactPage",
+      "name": "Contact PreTrack",
+      "url": "https://pretrack.xyz/pages/contactus.html",
+      "description": "Contact page for PreTrack study planner support, feedback, and inquiries.",
+      "inLanguage": "en",
+      "mainEntity": {
+        "@type": "Organization",
+        "name": "PreTrack",
+        "url": "https://pretrack.xyz/",
+        "email": "pretrack001@gmail.com",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "email": "pretrack001@gmail.com",
+          "contactType": "customer support",
+          "availableLanguage": "English"
+        }
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://pretrack.xyz/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Contact",
+          "item": "https://pretrack.xyz/pages/contactus.html"
+        }
+      ]
+    }
+    </script>
+
+    <script defer src="/js/public-nav.js"></script>
 </head>
 
 <body class="contact-page">
+    <a href="#contactMain" class="skip-link">Skip to content</a>
     <div class="background" aria-hidden="true"></div>
 
     <header>
@@ -45,10 +126,15 @@
                 <img src="/images/logo1.png" width="42" height="42" alt="PreTrack Logo">
                 <span>PreTrack</span>
             </a>
-            <ul>
+            <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false"
+                aria-controls="navLinks">
+                <span></span><span></span><span></span>
+            </button>
+            <ul id="navLinks">
                 <li><a href="/">Home</a></li>
                 <li><a href="/pages/about.html">About</a></li>
                 <li><a href="/pages/privacy.html">Privacy</a></li>
+                <li><a href="/pages/terms.html">Terms</a></li>
                 <li><a href="/pages/contactus.html" aria-current="page">Contact</a></li>
                 <li><a href="/login.html" class="primary-btn">Sign In</a></li>
             </ul>
@@ -157,6 +243,11 @@
                             <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Send Message
                         </button>
                         <div id="status" role="status" aria-live="polite"></div>
+                        <p class="ct-note">
+                            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                            <span>We use your name, email and message only to reply to you. Read our
+                                <a href="/pages/privacy.html">Privacy Policy</a>.</span>
+                        </p>
                     </form>
                 </div>
             </div>
@@ -177,7 +268,8 @@
                     <li><a href="/">Home</a></li>
                     <li><a href="/pages/about.html">About</a></li>
                     <li><a href="/pages/privacy.html">Privacy Policy</a></li>
-                    <li><a href="/pages/terms.html">Terms</a></li>
+                    <li><a href="/pages/terms.html">Terms of Service</a></li>
+                    <li><a href="/pages/contactus.html">Contact</a></li>
                 </ul>
             </div>
             <div>

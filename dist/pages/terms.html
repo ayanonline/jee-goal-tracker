@@ -3,20 +3,50 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="color-scheme" content="dark">
     <meta name="theme-color" content="#0c0d0f">
+    <meta name="application-name" content="PreTrack">
+    <meta name="apple-mobile-web-app-title" content="PreTrack">
     <meta name="author" content="PreTrack">
-    <meta name="description" content="Read the Terms and Conditions governing your use of PreTrack.">
+    <meta name="description"
+        content="Read the Terms and Conditions for PreTrack, including account responsibilities, acceptable use, advertising on public pages, user content, and governing law.">
     <meta name="robots" content="index,follow">
+    <meta name="googlebot" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="https://pretrack.xyz/pages/terms.html">
 
-    <title>Terms &amp; Conditions | PreTrack</title>
+    <title>Terms of Service | PreTrack Smart Study Planner</title>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="PreTrack">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Terms of Service | PreTrack Smart Study Planner">
+    <meta property="og:description"
+        content="Terms and Conditions governing your use of the PreTrack study planner and exam preparation tracker.">
+    <meta property="og:url" content="https://pretrack.xyz/pages/terms.html">
+    <meta property="og:image" content="https://pretrack.xyz/images/logo1.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="500">
+    <meta property="og:image:height" content="500">
+    <meta property="og:image:alt" content="PreTrack logo">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Terms of Service | PreTrack Smart Study Planner">
+    <meta name="twitter:description"
+        content="Terms and Conditions for using PreTrack, including account rules, privacy, and ad-free dashboard access.">
+    <meta name="twitter:image" content="https://pretrack.xyz/images/logo1.png">
+    <meta name="twitter:image:alt" content="PreTrack logo">
 
     <link rel="manifest" href="/favicon/manifest.json">
     <link rel="icon" href="/favicon/favicon.ico">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon/android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon/android-icon-512x512.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-icon-180x180.png">
+    <meta name="msapplication-TileColor" content="#0c0d0f">
+    <meta name="msapplication-TileImage" content="/favicon/ms-icon-144x144.png">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,9 +61,45 @@
 
     <!-- Styles -->
     <link rel="stylesheet" href="/css/landing.css">
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Terms of Service | PreTrack",
+      "url": "https://pretrack.xyz/pages/terms.html",
+      "description": "Terms and Conditions governing use of the PreTrack study planner website and dashboard.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-23"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://pretrack.xyz/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Terms of Service",
+          "item": "https://pretrack.xyz/pages/terms.html"
+        }
+      ]
+    }
+    </script>
+
+    <script defer src="/js/public-nav.js"></script>
 </head>
 
 <body>
+    <a href="#termsMain" class="skip-link">Skip to content</a>
     <div class="background" aria-hidden="true"></div>
 
     <header>
@@ -42,22 +108,27 @@
                 <img src="/images/logo1.png" width="42" height="42" alt="PreTrack Logo">
                 <span>PreTrack</span>
             </a>
-            <ul>
+            <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false"
+                aria-controls="navLinks">
+                <span></span><span></span><span></span>
+            </button>
+            <ul id="navLinks">
                 <li><a href="/">Home</a></li>
-                <li><a href="/#features">Features</a></li>
                 <li><a href="/pages/about.html">About</a></li>
+                <li><a href="/pages/privacy.html">Privacy</a></li>
+                <li><a href="/pages/terms.html" aria-current="page">Terms</a></li>
                 <li><a href="/pages/contactus.html">Contact</a></li>
                 <li><a href="/login.html" class="primary-btn">Sign In</a></li>
             </ul>
         </nav>
     </header>
 
-    <main>
+    <main id="termsMain">
         <section class="hero hero-compact">
             <div class="hero-left">
                 <span class="tag">Terms &amp; Conditions</span>
                 <h1>Terms of Service</h1>
-                <p>Effective Date: July 2026</p>
+                <p>Effective Date: July 2026 · Last Updated: December 2026</p>
             </div>
         </section>
 
@@ -77,11 +148,12 @@
                     updated, or be discontinued at any time without prior notice.
                 </p>
 
-                <h2>3. User Accounts</h2>
+                <h2>3. User Accounts &amp; Eligibility</h2>
                 <p>
-                    To access certain features, you may need to create an account using Email or Google Sign-In. You
-                    are responsible for maintaining the confidentiality of your account credentials and for all
-                    activities that occur under your account.
+                    PreTrack is intended for students aged 13 and older, or younger learners using the service with
+                    parent or legal guardian permission where required by local law. To access the dashboard, you
+                    may create an account using Email or Google Sign-In. You are responsible for maintaining the
+                    confidentiality of your account credentials and for all activities that occur under your account.
                 </p>
 
                 <h2>4. Acceptable Use</h2>
@@ -144,18 +216,20 @@
                     abusive activities.
                 </p>
 
-                <h2>12. Third-Party Services</h2>
+                <h2>12. Third-Party Services &amp; Advertising</h2>
                 <p>
                     PreTrack integrates with trusted third-party services such as Google Firebase, Google
-                    Authentication, EmailJS and other service providers. Their use is governed by their respective
-                    terms and privacy policies.
+                    Authentication, Google AdSense, EmailJS, and Render. Public pages may display third-party ads
+                    through Google AdSense to help keep PreTrack free; the sign-in page, password reset page, and
+                    logged-in study dashboard do not display ads. PreTrack is not responsible for the content,
+                    products, or policies of external websites or advertisers.
                 </p>
 
                 <h2>13. Changes to These Terms</h2>
                 <p>
                     We may update these Terms and Conditions periodically. Any revisions will become effective
-                    immediately after being published on this page. Continued use of PreTrack after updates
-                    constitutes acceptance of the revised Terms.
+                    immediately after being published on this page with an updated last-updated date. Continued use
+                    of PreTrack after updates constitutes acceptance of the revised Terms.
                 </p>
 
                 <h2>14. Governing Law</h2>
@@ -189,6 +263,7 @@
                     <li><a href="/">Home</a></li>
                     <li><a href="/pages/about.html">About</a></li>
                     <li><a href="/pages/privacy.html">Privacy Policy</a></li>
+                    <li><a href="/pages/terms.html">Terms of Service</a></li>
                     <li><a href="/pages/contactus.html">Contact</a></li>
                 </ul>
             </div>
@@ -197,6 +272,7 @@
                 <ul>
                     <li><a href="https://www.instagram.com/pretrack.xyz/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
                     <li><a href="https://x.com/pretrack_xyz" target="_blank" rel="noopener noreferrer">X (Twitter)</a></li>
+                    <li><a href="mailto:pretrack001@gmail.com">Email</a></li>
                 </ul>
             </div>
         </div>

@@ -1,4 +1,4 @@
-const CACHE_NAME = "pretrack-v36";
+const CACHE_NAME = "pretrack-v37";
 
 const STATIC_FILES = [
     "/",
@@ -10,6 +10,7 @@ const STATIC_FILES = [
     "/css/challenge.css",
     "/css/workspace.css",
     "/js/landing.js",
+    "/js/public-nav.js",
     "/js/firebase-config.js",
     "/js/auth.js",
     "/js/app.js",

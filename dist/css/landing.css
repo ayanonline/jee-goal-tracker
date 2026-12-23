@@ -145,6 +145,8 @@ header{
 
 .navbar{
 
+    position:relative;
+
     width:min(1250px,92%);
 
     margin:auto;
@@ -1744,4 +1746,131 @@ iframe{
 
     text-decoration:underline;
 
+}
+
+/*==============================
+  SKIP LINK, ACTIVE NAV, MOBILE MENU & LEGAL LINKS
+==============================*/
+.skip-link{
+    position:fixed;
+    top:-60px;
+    left:16px;
+    z-index:1200;
+    padding:10px 18px;
+    border-radius:10px;
+    background:var(--primary);
+    color:#fff;
+    font-weight:600;
+    transition:top .2s ease;
+}
+
+.skip-link:focus{
+    top:12px;
+    color:#fff;
+}
+
+.navbar a[aria-current="page"]{
+    color:var(--primary);
+    font-weight:600;
+}
+
+.navbar .primary-btn{
+    padding:10px 22px;
+    font-size:.92rem;
+}
+
+.navbar .primary-btn:hover{
+    color:#fff;
+    transform:translateY(-2px);
+}
+
+.nav-toggle{
+    display:none;
+    width:44px;
+    height:44px;
+    border-radius:12px;
+    border:1px solid var(--border);
+    background:rgba(255,255,255,.06);
+    padding:11px 10px;
+    flex-direction:column;
+    justify-content:space-between;
+}
+
+.nav-toggle span{
+    display:block;
+    height:2px;
+    width:100%;
+    border-radius:2px;
+    background:#f5f5f5;
+    transition:var(--transition);
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(1){
+    transform:translateY(9px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(2){
+    opacity:0;
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(3){
+    transform:translateY(-9px) rotate(-45deg);
+}
+
+.legal a:not(.primary-btn){
+    color:var(--cyan);
+    text-decoration:underline;
+    text-underline-offset:3px;
+}
+
+.legal a:not(.primary-btn):hover{
+    color:#fff;
+}
+
+@media (max-width:992px){
+    .nav-toggle{
+        display:flex;
+    }
+
+    .navbar ul{
+        display:flex;
+        position:absolute;
+        top:calc(100% + 8px);
+        left:0;
+        right:0;
+        flex-direction:column;
+        align-items:stretch;
+        gap:4px;
+        padding:12px;
+        border-radius:18px;
+        background:rgba(9,10,12,.97);
+        border:1px solid var(--border);
+        box-shadow:0 24px 50px rgba(0,0,0,.5);
+        opacity:0;
+        transform:translateY(-8px);
+        pointer-events:none;
+        transition:opacity .2s ease, transform .2s ease;
+    }
+
+    .navbar ul.open{
+        opacity:1;
+        transform:none;
+        pointer-events:auto;
+    }
+
+    .navbar ul li a{
+        display:block;
+        padding:11px 14px;
+        border-radius:10px;
+    }
+
+    .navbar ul li a:hover{
+        background:rgba(255,255,255,.06);
+    }
+
+    .navbar ul li .primary-btn{
+        margin-top:6px;
+        width:100%;
+        text-align:center;
+    }
 }

@@ -211,6 +211,16 @@ body.contact-page main {
     font-size: .8rem;
 }
 
+.ct-note a {
+    color: #fb923c;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.ct-note a:hover {
+    color: #fff;
+}
+
 /* ---------- Form card ---------- */
 
 .ct-form-card {
@@ -355,6 +365,7 @@ body.contact-page main {
 #status {
     min-height: 24px;
     margin-top: 14px;
+    margin-bottom: 10px;
     text-align: center;
     font-size: .92rem;
     font-weight: 600;

@@ -1,4 +1,4 @@
-const CACHE_NAME = "pretrack-v37";
+const CACHE_NAME = "pretrack-v38";
 
 const STATIC_FILES = [
     "/",

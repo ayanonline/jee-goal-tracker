@@ -101,6 +101,17 @@
         });
     }
 
+    /* Signed-in users go straight to the dashboard */
+    function redirectIfSignedIn() {
+        if (typeof firebase === "undefined" || !firebase.auth || !firebase.apps || !firebase.apps.length) return;
+
+        firebase.auth().onAuthStateChanged(function (user) {
+            if (user) window.location.replace("/login.html");
+        });
+    }
+
+    redirectIfSignedIn();
+
     document.addEventListener("DOMContentLoaded", function () {
         setupHeader();
         setupSmoothScroll();

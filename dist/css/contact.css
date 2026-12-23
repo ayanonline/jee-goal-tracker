@@ -1,0 +1,432 @@
+/* Contact page styling. Base header, footer and background come from landing.css. */
+
+body.contact-page {
+    background: #0c0d0f;
+    color: #fff;
+    line-height: 1.6;
+}
+
+body.contact-page main {
+    padding-top: 130px;
+}
+
+.ct-wrap {
+    width: min(1120px, 92%);
+    margin: 0 auto;
+    padding-bottom: 30px;
+}
+
+/* ---------- Hero ---------- */
+
+.ct-hero {
+    text-align: center;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 30px 0 52px;
+}
+
+.ct-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    margin-bottom: 22px;
+    border-radius: 999px;
+    background: rgba(249, 115, 22, .14);
+    border: 1px solid rgba(249, 115, 22, .3);
+    color: #fdba74;
+    font-size: .84rem;
+    font-weight: 600;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+}
+
+.ct-hero h1 {
+    font-size: clamp(2.4rem, 5.5vw, 4rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+}
+
+.ct-grad {
+    background: linear-gradient(135deg, #fb923c, #f97316, #ea580c);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.ct-hero p {
+    max-width: 620px;
+    margin: 20px auto 0;
+    color: #a1a1aa;
+    font-size: 1.06rem;
+    line-height: 1.8;
+}
+
+/* ---------- Layout ---------- */
+
+.ct-layout {
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    gap: 28px;
+    align-items: start;
+}
+
+/* ---------- Info column ---------- */
+
+.ct-info {
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+}
+
+.ct-info-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    transition: border-color .3s ease, transform .3s ease;
+}
+
+.ct-info-card:hover {
+    border-color: rgba(249, 115, 22, .55);
+    transform: translateY(-2px);
+}
+
+.ct-icon {
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(249, 115, 22, .22), rgba(234, 88, 12, .22));
+    border: 1px solid rgba(249, 115, 22, .25);
+    color: #fb923c;
+    font-size: 1.05rem;
+}
+
+.ct-info-card div {
+    min-width: 0;
+    display: grid;
+    gap: 2px;
+}
+
+.ct-info-card small,
+.ct-social small {
+    display: block;
+    color: #8b8b95;
+    font-size: .74rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.ct-info-card span,
+.ct-info-card a {
+    color: #f5f5f5;
+    font-weight: 600;
+    font-size: .98rem;
+    overflow-wrap: anywhere;
+    transition: color .3s ease;
+}
+
+.ct-info-card a:hover {
+    color: #fb923c;
+}
+
+.ct-socials {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.ct-social {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    color: #f5f5f5;
+    font-size: .9rem;
+    font-weight: 600;
+    min-width: 0;
+    transition: border-color .3s ease, transform .3s ease, box-shadow .3s ease;
+}
+
+.ct-social i {
+    flex: 0 0 auto;
+    font-size: 1.35rem;
+}
+
+.ct-social span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ct-instagram i {
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.ct-x i {
+    color: #f5f5f5;
+}
+
+.ct-social:hover {
+    transform: translateY(-2px);
+    border-color: rgba(249, 115, 22, .55);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, .3);
+}
+
+.ct-note {
+    display: flex;
+    gap: 10px;
+    margin-top: 6px;
+    padding: 0 4px;
+    color: #8b8b95;
+    font-size: .85rem;
+    line-height: 1.65;
+}
+
+.ct-note i {
+    margin-top: 4px;
+    color: #fb923c;
+    font-size: .8rem;
+}
+
+/* ---------- Form card ---------- */
+
+.ct-form-card {
+    position: relative;
+    overflow: hidden;
+    padding: 32px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .06);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+}
+
+.ct-form-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #f97316, #fb923c, #ea580c);
+}
+
+.ct-form-head h2 {
+    font-size: 1.55rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.ct-form-head p {
+    margin: 6px 0 24px;
+    color: #a1a1aa;
+    font-size: .95rem;
+}
+
+.ct-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.ct-field {
+    margin-bottom: 16px;
+}
+
+.ct-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #e4e4e7;
+    font-size: .88rem;
+    font-weight: 600;
+}
+
+.ct-input {
+    position: relative;
+}
+
+.ct-input i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #71717a;
+    font-size: .9rem;
+    pointer-events: none;
+    transition: color .25s ease;
+}
+
+.ct-input .ct-message-icon {
+    top: 18px;
+    transform: none;
+}
+
+.ct-input input,
+.ct-input textarea {
+    width: 100%;
+    padding: 14px 16px 14px 44px;
+    background: rgba(9, 10, 12, .5);
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-radius: 12px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.5;
+    transition: border-color .25s ease, box-shadow .25s ease, background .25s ease;
+}
+
+.ct-input textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.ct-input input::placeholder,
+.ct-input textarea::placeholder {
+    color: #6b6b74;
+}
+
+.ct-input input:focus,
+.ct-input textarea:focus {
+    outline: none;
+    border-color: #f97316;
+    background: rgba(9, 10, 12, .68);
+    box-shadow: 0 0 0 4px rgba(249, 115, 22, .16);
+}
+
+.ct-input:focus-within i {
+    color: #fb923c;
+}
+
+#sendBtn {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 20px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    color: #fff;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 12px 28px rgba(234, 88, 12, .3);
+    transition: transform .25s ease, box-shadow .25s ease, opacity .25s ease;
+}
+
+#sendBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 36px rgba(234, 88, 12, .4);
+}
+
+#sendBtn:disabled {
+    opacity: .7;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+#status {
+    min-height: 24px;
+    margin-top: 14px;
+    text-align: center;
+    font-size: .92rem;
+    font-weight: 600;
+}
+
+/* ---------- Footer spacing ---------- */
+
+.contact-page footer {
+    margin-top: 80px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+    .ct-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ct-form-card {
+        order: 1;
+    }
+
+    .ct-info {
+        order: 2;
+    }
+
+    .ct-hero {
+        padding: 20px 0 38px;
+    }
+}
+
+@media (max-width: 560px) {
+    body.contact-page main {
+        padding-top: 110px;
+    }
+
+    .ct-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+    .ct-form-card {
+        padding: 24px 20px;
+        border-radius: 20px;
+    }
+
+    .ct-hero h1 {
+        font-size: 2.1rem;
+    }
+
+    .ct-hero p {
+        font-size: .98rem;
+    }
+
+    .ct-socials {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ---------- Accessibility ---------- */
+
+body.contact-page a:focus-visible,
+body.contact-page button:focus-visible,
+body.contact-page input:focus-visible,
+body.contact-page textarea:focus-visible {
+    outline: 2px solid #f97316;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .contact-page * {
+        animation: none !important;
+        transition: none !important;
+    }
+}

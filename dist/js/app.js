@@ -761,7 +761,7 @@ function renderDayGoals(date) {
     }
 
     goals.forEach((goal) => {
-        container.appendChild(createGoalElement(goal, false));
+        container.appendChild(createGoalElement(goal, true));
     });
 }
 

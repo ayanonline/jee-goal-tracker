@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: pretrack
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: APP_ORIGIN
+        value: https://pretrack.xyz
+      - key: ALLOWED_ORIGINS
+        value: https://pretrack.xyz,https://pretrack.onrender.com
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: FIREBASE_API_KEY
+        sync: false
+      - key: FIREBASE_PROJECT_ID
+        sync: false
+      - key: FIREBASE_SERVICE_ACCOUNT_JSON
+        sync: false
+      - key: GOOGLE_OAUTH_CLIENT_ID
+        sync: false
+      - key: GOOGLE_OAUTH_CLIENT_SECRET
+        sync: false

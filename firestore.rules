@@ -1,0 +1,11 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // All reads and writes go through our Node server using Firebase Admin SDK.
+    // Direct browser access to Firestore is completely blocked.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

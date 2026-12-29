@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://pretrack.onrender.com/sitemap.xml
-Sitemap: https://pretrack.xyz/sitemap1.xml

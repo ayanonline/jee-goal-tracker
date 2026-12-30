@@ -16,6 +16,18 @@ const publicDir = path.join(__dirname, "public");
 app.disable("x-powered-by");
 app.set("trust proxy", 1);
 
+// Send the old Render host to the main domain with a permanent redirect.
+const CANONICAL_ORIGIN = "https://pretrack.xyz";
+app.use((request, response, next) => {
+    if (request.path === "/healthz") return next();
+
+    const host = String(request.get("host") || "").trim().toLowerCase().split(":")[0];
+    if (host !== "pretrack.onrender.com") return next();
+
+    const target = `${CANONICAL_ORIGIN}${request.originalUrl || "/"}`;
+    return response.redirect(301, target);
+});
+
 app.use(securityHeaders);
 app.use(express.json({ limit: "300kb" }));
 

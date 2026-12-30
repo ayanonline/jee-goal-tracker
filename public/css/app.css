@@ -1337,6 +1337,29 @@ select option {
     font-size: 0.88rem;
 }
 
+.goal-date-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: 0 1 auto;
+    min-width: 0;
+}
+
+.goal-date-filter input[type="date"] {
+    width: auto;
+    min-width: 148px;
+    min-height: 40px;
+    padding: 8px 11px;
+    font-size: 0.88rem;
+}
+
+.goal-date-today {
+    min-height: 40px;
+    padding: 8px 12px;
+    font-size: 0.82rem;
+    white-space: nowrap;
+}
+
 /* ===== ADD GOALS FROM TEXT ===== */
 .bulk-goals-card {
     margin-top: 20px;
@@ -2075,6 +2098,16 @@ select option {
     .account-trigger-text,
     .account-caret {
         display: none;
+    }
+
+    .goal-date-filter {
+        flex: 1 1 160px;
+    }
+
+    .goal-date-filter input[type="date"] {
+        flex: 1 1 auto;
+        width: 100%;
+        min-width: 0;
     }
 
     .goal-toolbar select {

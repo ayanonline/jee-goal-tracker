@@ -9,7 +9,8 @@ const appState = {
     filters: {
         query: "",
         subject: "all",
-        status: "all"
+        status: "all",
+        date: ""
     }
 };
 
@@ -250,13 +251,20 @@ function renderAll() {
 }
 
 /* ===== TODAY'S GOALS ===== */
+function selectedGoalsDate() {
+    return isBulkDateKey(appState.filters.date) ? appState.filters.date : todayIso();
+}
+
 function renderTodayGoals() {
     const container = byId("todayGoals");
     if (!container) return;
 
-    const todayGoals = goalsForDate(todayIso());
+    const today = todayIso();
+    const activeDate = selectedGoalsDate();
+    const isToday = activeDate === today;
+    const dateGoals = goalsForDate(activeDate);
     const query = appState.filters.query.toLowerCase();
-    const visible = todayGoals.filter((goal) => {
+    const visible = dateGoals.filter((goal) => {
         if (appState.filters.status === "completed" && !goal.completed) return false;
         if (appState.filters.status === "pending" && goal.completed) return false;
         if (appState.filters.subject !== "all" && goal.subject !== appState.filters.subject) return false;
@@ -265,10 +273,44 @@ function renderTodayGoals() {
         return `${goal.subject} ${goal.topic} ${goal.target}`.toLowerCase().includes(query);
     });
 
+    const heading = byId("todayGoalsHeading");
+    if (heading) {
+        heading.textContent = isToday ? "Today's study goals" : `Goals for ${formatDate(activeDate)}`;
+    }
+    const dateInput = byId("filterGoalDate");
+    if (dateInput && dateInput.value !== activeDate) {
+        dateInput.value = activeDate;
+    }
+    const resetDateBtn = byId("resetGoalDate");
+    if (resetDateBtn) {
+        resetDateBtn.hidden = isToday;
+    }
+    const searchInput = byId("goalSearch");
+    if (searchInput) {
+        searchInput.setAttribute(
+            "aria-label",
+            isToday ? "Search today's goals" : `Search goals for ${formatDate(activeDate)}`
+        );
+    }
+
+    const completedCount = dateGoals.filter((goal) => goal.completed).length;
+    const totalCount = dateGoals.length;
+    const percent = totalCount ? Math.round((completedCount / totalCount) * 100) : 0;
+    if (byId("completedGoals")) byId("completedGoals").textContent = completedCount;
+    if (byId("totalGoals")) byId("totalGoals").textContent = totalCount;
+    if (byId("progressFill")) byId("progressFill").style.width = `${percent}%`;
+    const progressBar = byId("progressBar");
+    if (progressBar) {
+        progressBar.setAttribute("aria-valuenow", String(percent));
+        progressBar.setAttribute("aria-label", isToday ? "Today's progress" : `Progress for ${formatDate(activeDate)}`);
+    }
+
     container.innerHTML = "";
 
-    if (!todayGoals.length) {
-        container.innerHTML = '<p class="no-goals">No goals for today. Add your first target to begin.</p>';
+    if (!dateGoals.length) {
+        container.innerHTML = isToday
+            ? '<p class="no-goals">No goals for today. Add your first target to begin.</p>'
+            : `<p class="no-goals">No goals found for ${escapeHtml(formatDate(activeDate))}.</p>`;
         return;
     }
 
@@ -363,11 +405,6 @@ function renderStats() {
     const total = todayGoals.length;
     const percent = total ? Math.round((completed.length / total) * 100) : 0;
     const hoursToday = completed.reduce((sum, goal) => sum + goalHours(goal), 0);
-
-    if (byId("completedGoals")) byId("completedGoals").textContent = completed.length;
-    if (byId("totalGoals")) byId("totalGoals").textContent = total;
-    if (byId("progressFill")) byId("progressFill").style.width = `${percent}%`;
-    byId("progressBar")?.setAttribute("aria-valuenow", String(percent));
 
     if (byId("statStreak")) byId("statStreak").textContent = calculateStreak(appState.allGoals);
     if (byId("statGoals")) byId("statGoals").textContent = `${completed.length} / ${total}`;
@@ -1152,6 +1189,17 @@ function setupEventListeners() {
         renderTodayGoals();
     });
 
+    byId("filterGoalDate")?.addEventListener("change", (event) => {
+        const value = event.target.value;
+        appState.filters.date = isBulkDateKey(value) && value !== todayIso() ? value : "";
+        renderTodayGoals();
+    });
+
+    byId("resetGoalDate")?.addEventListener("click", () => {
+        appState.filters.date = "";
+        renderTodayGoals();
+    });
+
     buildSubjectFilter();
     byId("filterSubject")?.addEventListener("change", (event) => {
         appState.filters.subject = event.target.value;
@@ -1233,7 +1281,11 @@ async function applyAuthUser(user) {
         if (authContainer) authContainer.style.display = "flex";
         if (mainContent) mainContent.style.display = "none";
         appState.allGoals = [];
-        appState.filters = { query: "", subject: "all", status: "all" };
+        appState.filters = { query: "", subject: "all", status: "all", date: "" };
+        const filterGoalDate = byId("filterGoalDate");
+        if (filterGoalDate) filterGoalDate.value = todayIso();
+        const resetGoalDate = byId("resetGoalDate");
+        if (resetGoalDate) resetGoalDate.hidden = true;
         window.subjectChart?.update?.([]);
         return;
     }
@@ -1247,6 +1299,9 @@ async function applyAuthUser(user) {
 
     const goalDate = byId("goalDate");
     if (goalDate) goalDate.value = todayIso();
+    appState.filters.date = "";
+    const filterGoalDate = byId("filterGoalDate");
+    if (filterGoalDate) filterGoalDate.value = todayIso();
 
     renderTimer();
     await refreshData();

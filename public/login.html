@@ -40,7 +40,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <!-- Styles -->
-    <link rel="stylesheet" href="/css/app.css">
+    <link rel="stylesheet" href="/css/app.css?v=44">
     <link rel="stylesheet" href="/css/challenge.css">
     <link rel="stylesheet" href="/css/workspace.css">
 </head>
@@ -294,7 +294,7 @@
                     <section class="card goals-card" id="todayGoalsCard">
                         <div class="card-head">
                             <div>
-                                <h2>Today's study goals</h2>
+                                <h2 id="todayGoalsHeading">Today's study goals</h2>
                                 <p class="progress-stats">
                                     <span id="completedGoals">0</span> of <span id="totalGoals">0</span> goals completed
                                 </p>
@@ -313,6 +313,10 @@
                                 <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
                                 <input type="search" id="goalSearch" placeholder="Search topic or target"
                                     aria-label="Search today's goals">
+                            </div>
+                            <div class="goal-date-filter">
+                                <input type="date" id="filterGoalDate" aria-label="Search goals by date">
+                                <button type="button" class="btn btn-ghost goal-date-today" id="resetGoalDate" hidden>Today</button>
                             </div>
                             <select id="filterSubject" aria-label="Filter by subject">
                                 <option value="all">All subjects</option>
@@ -602,7 +606,7 @@
     <!-- App scripts (no Firebase SDK or config.js in the browser) -->
     <script src="/js/api.js"></script>
     <script src="/js/auth.js"></script>
-    <script type="module" src="/js/app.js"></script>
+    <script type="module" src="/js/app.js?v=44"></script>
     <script src="/js/challenge.js" defer></script>
     <script src="/js/sw-register.js" defer></script>
 </body>

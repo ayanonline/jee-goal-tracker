@@ -1,4 +1,4 @@
-const CACHE_NAME = "pretrack-v42";
+const CACHE_NAME = "pretrack-v44";
 
 const STATIC_FILES = [
     "/",
@@ -7,13 +7,14 @@ const STATIC_FILES = [
     "/css/landing.css",
     "/css/home.css",
     "/css/app.css",
+    "/css/app.css?v=44",
     "/css/challenge.css",
     "/css/workspace.css",
     "/js/api.js",
     "/js/landing.js",
     "/js/public-nav.js",
     "/js/auth.js",
-    "/js/app.js",
+    "/js/app.js?v=44",
     "/js/challenge.js",
     "/js/chart.js",
     "/js/sw-register.js",
@@ -58,18 +59,23 @@ self.addEventListener("fetch", (event) => {
     if (url.origin !== self.location.origin) return;
     if (url.pathname.startsWith("/api/") || url.pathname === "/config.js") return;
 
-    // Pages: network first, fall back to cache when offline. Only cache OK responses.
-    if (request.mode === "navigate") {
+    // Pages, JS, and CSS: network first, fall back to cache when offline. Only cache OK responses.
+    const isCodeAsset = url.pathname.endsWith(".js") || url.pathname.endsWith(".css");
+    if (request.mode === "navigate" || isCodeAsset) {
         event.respondWith(
             fetch(request)
                 .then((response) => {
-                    if (response.ok) {
+                    if (response.ok && (request.mode === "navigate" || response.type === "basic")) {
                         const copy = response.clone();
                         caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
                     }
                     return response;
                 })
-                .catch(() => caches.match(request).then((cached) => cached || caches.match("/index.html")))
+                .catch(() =>
+                    caches.match(request).then((cached) =>
+                        cached || (request.mode === "navigate" ? caches.match("/index.html") : Response.error())
+                    )
+                )
         );
         return;
     }

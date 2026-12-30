@@ -14,7 +14,7 @@ services:
       - key: APP_ORIGIN
         value: https://pretrack.xyz
       - key: ALLOWED_ORIGINS
-        value: https://pretrack.xyz,https://pretrack.onrender.com
+        value: https://pretrack.xyz
       - key: SESSION_SECRET
         generateValue: true
       - key: FIREBASE_API_KEY

@@ -8,7 +8,6 @@ const HOST = process.env.HOST || "0.0.0.0";
 
 const DEFAULT_ALLOWED_ORIGINS = [
     "https://pretrack.xyz",
-    "https://pretrack.onrender.com",
     "http://localhost:3000",
     "http://127.0.0.1:3000"
 ];

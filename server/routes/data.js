@@ -147,6 +147,57 @@ router.post("/goals", async (req, res) => {
     }
 });
 
+const MAX_BULK_GOALS = 100;
+
+router.post("/goals/bulk", async (req, res) => {
+    const list = req.body && req.body.goals;
+    if (!Array.isArray(list) || list.length === 0) {
+        return res.status(400).json({ error: "Paste at least one goal line first." });
+    }
+    if (list.length > MAX_BULK_GOALS) {
+        return res.status(400).json({ error: `You can add up to ${MAX_BULK_GOALS} goals at one time.` });
+    }
+
+    const checkedGoals = [];
+    for (let i = 0; i < list.length; i += 1) {
+        const checked = validateGoalCreate(list[i]);
+        if (checked.error) {
+            return res.status(400).json({ error: `Goal ${i + 1}: ${checked.error}` });
+        }
+        checkedGoals.push(checked.value);
+    }
+
+    try {
+        const db = getAdminDb();
+        const batch = db.batch();
+        const now = Date.now();
+        const created = [];
+        for (const value of checkedGoals) {
+            const ref = db.collection("goals").doc();
+            batch.set(ref, {
+                userId: req.user.uid,
+                ...value,
+                completed: false,
+                createdAt: FieldValue.serverTimestamp(),
+                updatedAt: FieldValue.serverTimestamp()
+            });
+            created.push({
+                id: ref.id,
+                userId: req.user.uid,
+                ...value,
+                completed: false,
+                createdAt: now,
+                updatedAt: now
+            });
+        }
+        await batch.commit();
+        return res.status(201).json({ goals: created });
+    } catch (error) {
+        console.error("Unable to add goals:", error.message);
+        return res.status(500).json({ error: "Unable to add goals. Please try again." });
+    }
+});
+
 router.patch("/goals/:id", async (req, res) => {
     const goalId = cleanStr(req.params.id, 128);
     if (!goalId || goalId.includes("/")) return res.status(400).json({ error: "Invalid goal ID." });

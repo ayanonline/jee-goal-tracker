@@ -3314,6 +3314,8 @@
 
         const goalsCard = byId("todayGoalsCard");
         if (goalsCard) goalsCard.hidden = !(state.tab === "study" && state.studyTab === "plan");
+        const bulkCard = byId("bulkGoalsCard");
+        if (bulkCard && goalsCard) bulkCard.hidden = goalsCard.hidden;
         document.querySelectorAll(".ws-subtab[data-tab]").forEach((button) => {
             button.classList.toggle("active", button.dataset.tab === state.studyTab);
         });

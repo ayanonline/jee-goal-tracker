@@ -329,6 +329,27 @@
                         </div>
                     </section>
 
+                    <!-- Add many study goals at once from formatted text. -->
+                    <section class="card bulk-goals-card" id="bulkGoalsCard" aria-labelledby="bulkGoalsTitle">
+                        <div class="card-head">
+                            <div>
+                                <h2 id="bulkGoalsTitle"><i class="fas fa-file-lines"></i> Add goals from text</h2>
+                                <p class="progress-stats">Paste one goal per line. Use this order and separate fields with | (pipe): Subject | Topic | Target | Hours | Date. Hours are optional (default 1). Date is optional (default today, YYYY-MM-DD). Lines that start with # are ignored.</p>
+                            </div>
+                        </div>
+                        <form id="bulkGoalsForm" novalidate>
+                            <label for="bulkGoalsText">Formatted text</label>
+                            <textarea id="bulkGoalsText" class="bulk-goals-text" rows="5" spellcheck="false"
+                                placeholder="Physics | Kinematics | Solve 20 questions | 1.5 | 2026-12-30&#10;Chemistry | Organic Chemistry | Revise reaction mechanisms | 1&#10;Mathematics | Integration | Practice 15 problems"></textarea>
+                            <div class="bulk-goals-actions">
+                                <button type="submit" id="bulkGoalsSubmit" class="btn btn-primary">
+                                    <i class="fas fa-plus"></i> Add goals from text
+                                </button>
+                                <span id="bulkGoalsStatus" class="bulk-goals-status" role="status" aria-live="polite"></span>
+                            </div>
+                        </form>
+                    </section>
+
                     <div id="chStudyMount"></div>
                 </section>
 

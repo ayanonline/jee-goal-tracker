@@ -641,6 +641,139 @@ async function addGoal(event) {
     }
 }
 
+/* ===== ADD GOALS FROM FORMATTED TEXT ===== */
+const MAX_BULK_GOALS = 100;
+
+function isBulkDateKey(value) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    const date = new Date(`${value}T00:00:00Z`);
+    return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+
+function parseBulkGoalsText(text) {
+    const lines = String(text || "").replace(/\r\n?/g, "\n").split("\n");
+    const goals = [];
+    const errors = [];
+
+    lines.forEach((rawLine, index) => {
+        const line = rawLine.trim();
+        if (!line || line.startsWith("#")) return;
+        const lineNo = index + 1;
+        const separator = line.includes("|") ? "|" : line.includes("\t") ? "\t" : "";
+        if (!separator) {
+            errors.push(`Line ${lineNo}: separate fields with | (pipe).`);
+            return;
+        }
+
+        const parts = line.split(separator).map((part) => part.trim());
+        if (parts.length < 3) {
+            errors.push(`Line ${lineNo}: use Subject | Topic | Target | Hours | Date.`);
+            return;
+        }
+        if (parts.length > 5) {
+            errors.push(`Line ${lineNo}: too many fields. Use at most 5 fields.`);
+            return;
+        }
+
+        const subject = parts[0];
+        const topic = parts[1];
+        const target = parts[2];
+        let timeRaw = parts[3] || "";
+        let dateRaw = parts[4] || "";
+
+        if (!subject || !topic || !target) {
+            errors.push(`Line ${lineNo}: subject, topic, and target are required.`);
+            return;
+        }
+        if (subject.length > 40) {
+            errors.push(`Line ${lineNo}: subject must be 40 characters or less.`);
+            return;
+        }
+        if (topic.length > 200 || target.length > 200) {
+            errors.push(`Line ${lineNo}: topic and target must be 200 characters or less.`);
+            return;
+        }
+
+        // Allow Subject | Topic | Target | Date without hours.
+        if (!dateRaw && isBulkDateKey(timeRaw)) {
+            dateRaw = timeRaw;
+            timeRaw = "";
+        }
+
+        let time = 1;
+        if (timeRaw) {
+            time = Number(timeRaw.replace(/\s*(hours?|hrs?|h)$/i, ""));
+            if (!Number.isFinite(time) || time < 0.01 || time > 24) {
+                errors.push(`Line ${lineNo}: hours must be a number between 0.01 and 24.`);
+                return;
+            }
+            time = Math.round(time * 100) / 100;
+        }
+
+        let date = todayIso();
+        if (dateRaw) {
+            if (!isBulkDateKey(dateRaw)) {
+                errors.push(`Line ${lineNo}: date must look like 2026-12-30.`);
+                return;
+            }
+            date = dateRaw;
+        }
+
+        goals.push({ subject, topic, target, time, date });
+    });
+
+    if (goals.length > MAX_BULK_GOALS) {
+        errors.push(`You can add up to ${MAX_BULK_GOALS} goals at one time.`);
+    }
+
+    return { goals, errors };
+}
+
+async function addGoalsFromText(event) {
+    event.preventDefault();
+    if (!ensureSignedIn()) return;
+
+    const form = event.currentTarget;
+    const textarea = byId("bulkGoalsText");
+    const status = byId("bulkGoalsStatus");
+    const button = form.querySelector('button[type="submit"]');
+
+    const setStatus = (text, kind) => {
+        if (!status) return;
+        status.textContent = text;
+        status.className = `bulk-goals-status${kind ? ` ${kind}` : ""}`;
+    };
+
+    const parsed = parseBulkGoalsText(textarea ? textarea.value : "");
+    if (parsed.errors.length) {
+        const shown = parsed.errors.slice(0, 5);
+        const more = parsed.errors.length > 5 ? ` And ${parsed.errors.length - 5} more errors.` : "";
+        setStatus(`${shown.join(" ")}${more}`, "error");
+        return;
+    }
+    if (!parsed.goals.length) {
+        setStatus("Paste at least one goal line first.", "error");
+        return;
+    }
+
+    const restoreButton = setButtonLoading(button, "Adding...");
+    setStatus("", "");
+
+    try {
+        const data = await window.pretrackApi.post("/api/goals/bulk", { goals: parsed.goals });
+        const count = data && Array.isArray(data.goals) ? data.goals.length : parsed.goals.length;
+        if (textarea) textarea.value = "";
+        setStatus(`Added ${count} ${count === 1 ? "goal" : "goals"}.`, "ok");
+        showMessage(`Added ${count} ${count === 1 ? "goal" : "goals"} from text.`, false);
+        await refreshData();
+    } catch (error) {
+        console.error("Unable to add goals from text:", error);
+        setStatus(error.message || "Unable to add goals. Please try again.", "error");
+    } finally {
+        restoreButton();
+    }
+}
+
 function openAddModal() {
     const dateInput = byId("goalDate");
     if (dateInput && !dateInput.value) dateInput.value = todayIso();
@@ -955,6 +1088,7 @@ function setupEventListeners() {
     });
 
     byId("goalForm")?.addEventListener("submit", addGoal);
+    byId("bulkGoalsForm")?.addEventListener("submit", addGoalsFromText);
     byId("editGoalForm")?.addEventListener("submit", saveEditedGoal);
     byId("changePasswordForm")?.addEventListener("submit", changePassword);
     byId("accountNameForm")?.addEventListener("submit", saveAccountName);

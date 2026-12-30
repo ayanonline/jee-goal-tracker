@@ -45,7 +45,6 @@ Copy `.env.example` to `.env` locally (and add the same variables in Render > En
 
 Add these Google OAuth **Authorized redirect URIs** in Google Cloud Console:
 - `https://pretrack.xyz/api/auth/google/callback`
-- `https://pretrack.onrender.com/api/auth/google/callback`
 - `http://localhost:3000/api/auth/google/callback`
 
 ## Local Development
